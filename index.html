@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Kalam:wght@400;700&family=Gurajada&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Kalam:wght@400;700&family=Anek+Telugu:wght@700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://avn09.github.io/#website","url":"https://avn09.github.io/","name":"Aditya Neerukonda","inLanguage":"en"},
@@ -29,7 +29,7 @@
   "worksFor":{"@type":"Organization","name":"GreyLabs AI"},"workLocation":{"@type":"Place","name":"Mumbai, India"},
   "alumniOf":{"@type":"CollegeOrUniversity","name":"Krea University"},"knowsLanguage":["Telugu","English","Hindi","Marathi"],
   "knowsAbout":["AI voice agents","Prompt engineering","Large language models","Customer success","Design briefs"],
-  "sameAs":["https://www.linkedin.com/in/adityaneerukonda","https://letterboxd.com/errian/"]}
+  "sameAs":["https://www.linkedin.com/in/aditya-neerukonda","https://letterboxd.com/errian/"]}
 ]}
 </script>
 <script>document.documentElement.classList.add('js')</script>
@@ -48,12 +48,13 @@
   --display:"Bricolage Grotesque",system-ui,sans-serif; --hand:"Kalam",cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:20px}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--paper);color:var(--ink);font:400 var(--t2)/1.55 var(--display);font-variation-settings:"opsz" 14;overflow-x:hidden;
   background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px),linear-gradient(var(--rule2) 1px,transparent 1px),linear-gradient(90deg,var(--rule2) 1px,transparent 1px);
   background-size:24px 24px,24px 24px,120px 120px,120px 120px;background-position:-1px -1px}
 a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:3px}
-.te{font-family:"Gurajada",var(--hand);font-size:1.3em;line-height:1}
+.te{font-family:"Anek Telugu",var(--display);font-weight:700;font-size:1.05em;line-height:1.15;letter-spacing:0;font-style:normal}
 .hand{font-family:var(--hand);color:var(--pen);font-size:var(--t3);line-height:1.3}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 @media (max-width:520px){.wrap{padding:0 18px}}
@@ -74,8 +75,28 @@ a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:3px}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 
+
+/* ---------- scroll: progress ring + reveals (learned from glisaro.com) ---------- */
+#totop{all:unset;box-sizing:border-box;position:fixed;right:18px;bottom:18px;z-index:45;width:56px;height:56px;border-radius:50%;background:var(--white);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;display:grid;place-items:center;
+  opacity:0;visibility:hidden;transform:translateY(12px) scale(.9);transition:opacity 300ms ease,transform 300ms var(--ease-out),visibility 0s 300ms,box-shadow 160ms var(--ease-out)}
+#totop.on{opacity:1;visibility:visible;transform:none;transition:opacity 300ms ease,transform 300ms var(--ease-out),visibility 0s,box-shadow 160ms var(--ease-out)}
+#totop:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);transition-duration:80ms}
+#totop:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#totop svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);transform:rotate(-90deg)}
+#totop .trk{fill:none;stroke:var(--rule);stroke-width:3}
+#totop .bar{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+#totop .pct{font-weight:800;font-size:var(--t1);line-height:1;font-variant-numeric:tabular-nums}
+#totop svg.up{inset:auto;top:11px;left:50%;width:10px;height:6px;transform:translateX(-50%)}
+#totop .pct{margin-top:6px}
+@media (max-width:520px){#totop{right:12px;bottom:12px}}
+.js .rv:not(.in){opacity:0}
+.rv.in{animation:rise 500ms var(--ease-out) both}
+@keyframes rise{from{opacity:0;translate:0 12px}}
+
 /* ---------- header ---------- */
-header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap;position:sticky;top:0;z-index:40}
+header.top::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-2;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--ink);opacity:0;transition:opacity 300ms ease}
+header.top.scrolled::before{opacity:1}
 .id a{text-decoration:none}
 .id .me{font-variation-settings:"opsz" 96;font-weight:800;font-size:var(--t3);letter-spacing:-.01em;display:block;line-height:1.1}
 .id .role{font-size:var(--t1);color:var(--ink2)}
@@ -445,7 +466,7 @@ details.room p+p{margin-top:10px}
 
 footer{padding:110px 0 70px}
 footer h2{font-size:var(--t6);line-height:.92}
-footer h2 .te{color:var(--pen);display:inline-block;transform:rotate(-3deg)}
+footer h2 .te{color:var(--pen);display:inline-block;transform:rotate(-3deg);font-weight:800;margin-top:.08em}
 .fl{display:grid;grid-template-columns:auto auto;gap:28px 60px;margin-top:36px;justify-content:start}
 @media (max-width:640px){.fl{grid-template-columns:1fr}}
 .fl h3{font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
@@ -455,7 +476,7 @@ footer h2 .te{color:var(--pen);display:inline-block;transform:rotate(-3deg)}
 
 /* highlighter cursor: desktop only, hidden until the mouse moves */
 .cur{position:fixed;left:0;top:0;width:16px;height:26px;border-radius:2px 2px 4px 4px;background:var(--room);border:1.5px solid var(--ink);pointer-events:none;z-index:99;transition:background 300ms ease;display:none}
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.js h1 .w{opacity:1;transform:none}h1 .num::before,.mk::before,.sh h2::before{clip-path:none!important}.cur{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.js h1 .w{opacity:1;transform:none}h1 .num::before,.mk::before,.sh h2::before{clip-path:none!important}.cur{display:none!important}.rv{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -616,7 +637,7 @@ footer h2 .te{color:var(--pen);display:inline-block;transform:rotate(-3deg)}
         <span class="q">Asked: Elections are on. What will a TV slot cost now?</span><span class="q">Asked: Are we talking to the student or the parent?</span></div>
     </div>
   </details>
-  <p style="margin-top:20px"><a href="https://www.linkedin.com/in/adityaneerukonda" rel="me">See the full history on LinkedIn</a></p>
+  <p style="margin-top:20px"><a href="https://www.linkedin.com/in/aditya-neerukonda" rel="me">See the full history on LinkedIn</a></p>
 
   <div class="cw">
     <div class="intro"><h3 class="big">I never stuck with one thing.</h3>
@@ -693,12 +714,13 @@ footer h2 .te{color:var(--pen);display:inline-block;transform:rotate(-3deg)}
   <h2 class="big">Let's build something interesting. <span class="te" lang="te" title="Telugu for 'Shall we?'">చేద్దామా?</span></h2>
   <p class="sub">Send me a brief, and I'll show you what it leaves out.</p>
   <div class="fl">
-    <div><h3>Work</h3><div class="row"><button class="btn ink copy-email">Email me</button><a class="btn" href="https://www.linkedin.com/in/adityaneerukonda" rel="me">LinkedIn</a><a class="btn" href="cv.pdf">CV (PDF)</a></div></div>
+    <div><h3>Work</h3><div class="row"><button class="btn ink copy-email">Email me</button><a class="btn" href="https://www.linkedin.com/in/aditya-neerukonda" rel="me">LinkedIn</a><a class="btn" href="cv.pdf">CV (PDF)</a></div></div>
     <div><h3>Off duty</h3><div class="row"><a class="btn" href="https://letterboxd.com/errian/" rel="me">Letterboxd (1,400+ films)</a></div></div>
   </div>
   <p class="sr" id="copied" aria-live="polite"></p>
   <p class="legal">Aditya Neerukonda is a Customer Success Strategist at GreyLabs AI in Mumbai, India.</p>
 </footer>
+<button id="totop" aria-label="Back to top"><svg viewBox="0 0 50 50" aria-hidden="true"><circle class="trk" cx="25" cy="25" r="22"/><circle class="bar" cx="25" cy="25" r="22" pathLength="1"/></svg><svg class="up" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 5 5 1l4 4" fill="none" stroke="#18213F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pct" id="pct" aria-hidden="true">0%</span></button>
 </div>
 
 <script>
@@ -984,6 +1006,17 @@ let hold=0;st.addEventListener('pointerdown',e=>{if(e.target.closest('a,button')
 st.addEventListener('pointerup',()=>{clearTimeout(hold);if(anim&&anim.playState==='paused'){anim.play();const left=D*(1-(anim.currentTime||0)/D);timer=setTimeout(()=>show(i+1),left)}});
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;show(0)}else if(!e.isIntersecting&&auto){clearTimeout(timer);anim&&anim.pause()}else if(e.isIntersecting&&auto&&anim){anim.play();timer=setTimeout(()=>show(i+1),D*(1-(anim.currentTime||0)/D))}}),{threshold:.5}).observe(st);
 show(0)})();
+
+/* ---------- scroll: sticky header, progress ring, reveals (learned from glisaro.com) ---------- */
+(()=>{const h=$('header.top'),tt=$('#totop'),bar=$('#totop .bar'),pc=$('#pct');let raf=0;
+function upd(){raf=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight,k=max>0?Math.min(1,Math.max(0,y/max)):0;
+  h.classList.toggle('scrolled',y>40);tt.classList.toggle('on',y>innerHeight*.6);bar.style.strokeDashoffset=1-k;pc.textContent=Math.round(k*100)+'%'}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd,{passive:true});upd();
+tt.onclick=()=>{pop();scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('.id a').focus({preventScroll:true})};
+const els=$$('main section > *, footer > *:not(.sr)');els.forEach(e=>e.classList.add('rv'));
+if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>io.observe(e))})();
 
 /* ---------- a note for whoever opens DevTools ---------- */
 console.log('%cHi, you opened DevTools.','font:700 16px system-ui;background:#FFE14D;padding:2px 6px');

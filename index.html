@@ -50,7 +50,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:88px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--paper);color:var(--ink);font:400 var(--t2)/1.55 var(--display);font-variation-settings:"opsz" 14;overflow-x:hidden;
+body{position:relative;background:var(--paper);color:var(--ink);font:400 var(--t2)/1.55 var(--display);font-variation-settings:"opsz" 14;overflow-x:hidden;
   background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px),linear-gradient(var(--rule2) 1px,transparent 1px),linear-gradient(90deg,var(--rule2) 1px,transparent 1px);
   background-size:24px 24px,24px 24px,120px 120px,120px 120px;background-position:-1px -1px}
 a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:3px}
@@ -66,7 +66,7 @@ a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:3px}
 
 /* every clickable thing sits on a hard shadow and presses into the paper */
 .btn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:650 var(--t2) var(--display);padding:11px 16px;min-height:44px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);color:var(--ink);
-  box-shadow:var(--sh) var(--sh) 0 var(--ink);transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out),background 160ms ease}
+  box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink);transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out),background 160ms ease,translate 260ms var(--ease-out)}
 .btn.ink{background:var(--ink);color:var(--white)}
 .btn.sm{--sh:3px;padding:7px 12px;font-size:var(--t1);min-height:36px}
 .btn.sm::before{content:"";position:absolute;inset:-5px}
@@ -75,6 +75,40 @@ a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:3px}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 
+
+
+
+/* ---------- hover replies: cells pop and name their situation, steps lean in, labels get highlighted ---------- */
+.cell{transition:background 200ms ease,border-color 200ms ease,scale 220ms var(--ease-out),translate 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}
+.field,.grid40{position:relative}
+.cell.pop{scale:1.35;translate:-1px -2px;box-shadow:3px 3px 0 var(--ink);position:relative;z-index:2;cursor:help}
+.cell.near{scale:1.1}
+.tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;max-width:260px;background:var(--white);border:1.5px solid var(--ink);border-radius:var(--r2);box-shadow:3px 3px 0 var(--ink);padding:8px 11px;
+  font:600 var(--t1)/1.35 var(--display);color:var(--ink);opacity:0;transform:translate(-50%,calc(-100% - 10px)) scale(.92);transform-origin:50% 100%;transition:opacity 140ms ease,transform 180ms var(--ease-out)}
+.tip.on{opacity:1;transform:translate(-50%,calc(-100% - 14px)) scale(1)}
+.tip small{display:flex;align-items:center;gap:6px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--ink2);margin-bottom:3px}
+.tip small i{width:10px;height:10px;border:1.5px solid var(--ink);border-radius:2px}
+@media (hover:hover) and (pointer:fine){
+  .beat:not([aria-current=true]):hover{background:#FAFAF6}
+  .beat:not([aria-current=true]):hover .k{background:var(--room);scale:1.12}
+  .beat .c{transition:color 160ms ease,translate 220ms var(--ease-out)}
+  .beat:hover .c{color:var(--ink);translate:4px 0}
+  .summary>div{transition:background 200ms ease}
+  .summary>div:hover{background:#FAFAF6}
+  .summary dt,.lanes b{background:linear-gradient(var(--room),var(--room)) no-repeat 0 88%/0% .6em;transition:background-size 300ms var(--ease-out)}
+  .summary>div:hover dt,.lanes div:hover b{background-size:100% .6em}
+  .lanes b,.summary dt{justify-self:start;align-self:start;width:fit-content}
+  .lanes div>span,.lanes div>p{transition:translate 220ms var(--ease-out)}
+  .lanes div:hover>:last-child{translate:4px 0}
+}
+
+/* ---------- ambient: the page answers the cursor and the scroll, no clicks needed ---------- */
+.lens{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 500ms ease;
+  background-image:linear-gradient(color-mix(in srgb,var(--ink) 30%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 30%,transparent) 1px,transparent 1px),linear-gradient(color-mix(in srgb,var(--room) 30%,transparent),color-mix(in srgb,var(--room) 30%,transparent));
+  background-size:24px 24px,24px 24px,100% 100%;background-position:-1px -1px,-1px -1px,0 0;
+  -webkit-mask:radial-gradient(170px circle at var(--mx,-999px) var(--my,-999px),#000 0,rgba(0,0,0,.5) 45%,transparent 100%);mask:radial-gradient(170px circle at var(--mx,-999px) var(--my,-999px),#000 0,rgba(0,0,0,.5) 45%,transparent 100%)}
+body.lit .lens{opacity:1}
+footer h2 .te{transition:transform 500ms var(--ease-out)}
 
 /* ---------- scroll: progress ring + reveals (learned from glisaro.com) ---------- */
 #totop{all:unset;box-sizing:border-box;position:fixed;right:18px;bottom:18px;z-index:45;width:56px;height:56px;border-radius:50%;background:var(--white);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;display:grid;place-items:center;
@@ -128,7 +162,7 @@ h1 .num.g::before{background:var(--g);animation-delay:600ms}
 .lede p+p{margin-top:10px}
 .hero .ctas{display:flex;gap:16px;align-items:center;margin-top:26px;flex-wrap:wrap}
 
-.sheet{background:var(--white);border:1.5px solid var(--ink);border-radius:var(--r2);padding:20px;box-shadow:var(--sh) var(--sh) 0 var(--ink);isolation:isolate;position:relative}
+.sheet{background:var(--white);border:1.5px solid var(--ink);border-radius:var(--r2);padding:20px;box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink);isolation:isolate;position:relative}
 .sheet .tag{font-size:var(--t1);font-weight:700;letter-spacing:.04em;color:var(--ink2);margin-top:12px}
 .sheet .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .sheet .tabs .btn[aria-pressed=true]{background:var(--ink);color:var(--white)}
@@ -174,7 +208,7 @@ section{padding:96px 0 48px;position:relative}
 .summary div:last-child{border-right:0}
 .summary dt{font-weight:800;letter-spacing:.05em;color:var(--ink2);font-size:var(--t1);text-transform:uppercase}
 @media (max-width:900px){.summary{grid-template-columns:1fr 1fr}.summary div{border-bottom:1px solid var(--rule2)}.summary div:last-child{grid-column:1/-1}}
-.player{margin-top:18px;display:grid;grid-template-columns:1.45fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);overflow:hidden}
+.player{margin-top:18px;display:grid;grid-template-columns:1.45fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink);overflow:hidden}
 .stage{position:relative;min-height:440px;border-right:1.5px solid var(--ink);overflow:hidden;background:
   linear-gradient(var(--rule) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/24px 24px,#FAFBFA}
 .layer{position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:scale(.98);transition:opacity 300ms ease,transform 400ms var(--ease-out);pointer-events:none}
@@ -224,7 +258,7 @@ section{padding:96px 0 48px;position:relative}
 .bot .badge.yes{background:var(--g)} .bot .badge.no{background:var(--pen);color:#fff}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:var(--t1);font-weight:600}
 .legend i{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:50%;vertical-align:-2px;margin-right:4px}
-.pdf{width:min(320px,100%);border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);padding:16px;position:relative}
+.pdf{width:min(320px,100%);border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink);padding:16px;position:relative}
 .pdf .row{display:flex;justify-content:space-between;gap:8px;font-size:var(--t1);padding:7px 0;border-bottom:1px dashed var(--rule2)}
 .pdf .row b{font-size:var(--t1);padding:1px 6px;border-radius:3px;border:1px solid var(--ink);white-space:nowrap;align-self:center}
 .pdf .row.bad{color:var(--pen)}
@@ -272,7 +306,7 @@ section{padding:96px 0 48px;position:relative}
 /* client story */
 .grow{margin-top:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 @media (max-width:760px){.grow{grid-template-columns:1fr}}
-.gcard{border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);padding:24px}
+.gcard{border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink);padding:24px}
 .gcard .counter{font-size:var(--t6)}
 .gcard .unit{display:block;margin-bottom:6px;font-weight:700;font-size:var(--t1);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
 .gcard p{margin-top:12px;font-size:var(--t2);line-height:1.5}
@@ -291,7 +325,7 @@ section{padding:96px 0 48px;position:relative}
 .stop.in .n{background-size:100% 100%}
 .stop h3{font-weight:750;font-size:var(--t2);margin-top:4px}
 .stop p{font-size:var(--t1);color:var(--ink2);margin-top:6px;line-height:1.5}
-details.room{margin-top:28px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink)}
+details.room{margin-top:28px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink)}
 details.room summary{cursor:pointer;padding:16px 20px;font-weight:750;font-size:var(--t3);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 details.room summary::-webkit-details-marker{display:none}
 details.room summary::after{content:"+";font-size:var(--t4);line-height:1;transition:transform 200ms var(--ease-out)}
@@ -306,7 +340,7 @@ details.room p+p{margin-top:10px}
 .rebuilt .q{display:block;margin-top:8px;font:400 var(--t2) var(--hand);color:var(--pen)}
 
 /* how I work with AI */
-.work3{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);overflow:hidden;box-shadow:var(--sh) var(--sh) 0 var(--ink)}
+.work3{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);overflow:hidden;box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink)}
 @media (max-width:760px){.work3{grid-template-columns:1fr}}
 .work3 div{padding:20px;border-right:1px solid var(--rule2)}
 .work3 div:last-child{border-right:0}
@@ -316,7 +350,7 @@ details.room p+p{margin-top:10px}
 .work3 .ix{font-variation-settings:"opsz" 96;font-weight:800;font-size:var(--t4);color:var(--pen);line-height:1}
 
 /* about me as a brief */
-.about{margin-top:30px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);overflow:hidden}
+.about{margin-top:30px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink);overflow:hidden}
 .arow{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 20px;border-bottom:1px solid var(--rule2);align-items:baseline}
 .arow:last-of-type{border-bottom:0}
 @media (max-width:520px){.arow{grid-template-columns:1fr;gap:6px}}
@@ -328,7 +362,7 @@ details.room p+p{margin-top:10px}
 
 
 /* how I work with AI: one chat vs a system */
-.aiwrap{margin-top:30px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);overflow:hidden}
+.aiwrap{margin-top:30px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink);overflow:hidden}
 .seg{display:flex;gap:0;border-bottom:1.5px solid var(--ink)}
 .seg button{all:unset;box-sizing:border-box;flex:1;text-align:center;cursor:pointer;padding:14px 12px;font:700 var(--t2) var(--display);min-height:48px;border-right:1.5px solid var(--ink);transition:background 160ms ease}
 .seg button:last-child{border-right:0}
@@ -373,7 +407,7 @@ details.room p+p{margin-top:10px}
 .cw .intro{align-self:center}
 @media (max-width:900px){.cw{grid-template-columns:1fr;gap:0}}
 .cw h3.big{font-size:var(--t4);line-height:1.1}
-.story{position:relative;cursor:pointer;margin-top:20px;width:100%;max-width:460px;aspect-ratio:9/13;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:var(--sh) var(--sh) 0 var(--ink);user-select:none;-webkit-user-select:none;background:var(--ink)}
+.story{position:relative;cursor:pointer;margin-top:20px;width:100%;max-width:460px;aspect-ratio:9/13;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink);user-select:none;-webkit-user-select:none;background:var(--ink)}
 @media (max-width:520px){.story{aspect-ratio:auto;height:min(640px,84svh)}}
 .bars2{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:5px;z-index:5}
 .bars2 i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
@@ -415,7 +449,7 @@ details.room p+p{margin-top:10px}
 .storyctl .count{font-weight:700;font-size:var(--t1);background:rgba(255,255,255,.92);color:var(--ink);padding:4px 10px;border-radius:999px;border:1.5px solid var(--ink)}
 
 /* blindspot */
-.bs{margin-top:30px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);overflow:hidden}
+.bs{margin-top:30px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) calc(var(--sh) + var(--sv,0px)) 0 var(--ink);overflow:hidden}
 .bs-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1.5px solid var(--ink)}
 .bs-top h3{font-size:var(--t3);font-weight:800}
 .bs-top .meta{font-size:var(--t1);color:var(--ink2)}
@@ -476,12 +510,13 @@ footer h2 .te{color:var(--pen);display:inline-block;transform:rotate(-3deg);font
 
 /* highlighter cursor: desktop only, hidden until the mouse moves */
 .cur{position:fixed;left:0;top:0;width:16px;height:26px;border-radius:2px 2px 4px 4px;background:var(--room);border:1.5px solid var(--ink);pointer-events:none;z-index:99;transition:background 300ms ease;display:none}
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.js h1 .w{opacity:1;transform:none}h1 .num::before,.mk::before,.sh h2::before{clip-path:none!important}.cur{display:none!important}.rv{opacity:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.js h1 .w{opacity:1;transform:none}h1 .num::before,.mk::before,.sh h2::before{clip-path:none!important}.cur{display:none!important}.rv{opacity:1!important}.lens{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 <div class="cur" id="cur" aria-hidden="true"></div>
+<div class="lens" aria-hidden="true"></div>
 <div class="wrap">
 <header class="top">
   <div class="id"><a href="#top"><span class="me">aditya neerukonda</span></a></div>
@@ -1017,6 +1052,44 @@ const els=$$('main section > *, footer > *:not(.sr)');els.forEach(e=>e.classList
 if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 els.forEach(e=>io.observe(e))})();
+
+/* ---------- hover a square: it pops, its neighbours lift, and a note names the situation ---------- */
+(()=>{const SIT=["Welcome a new borrower","Call in their first week","Confirm the loan amount","Confirm the first EMI date","Speak Hindi","Answer questions politely","Answer a basic loan question",
+"The caller asks if this is an AI","The caller says, \u201cI'm in hospital\u201d","They paid online and ask about the branch visit","Someone else picks up the phone","The family says the borrower has died","The caller asks for a human","The caller is driving","The caller says, \u201cCall me later\u201d","The caller only speaks Marathi","The caller switches to English","The line is too noisy to hear","The caller is angry about a charge","The caller says the amount is wrong","The caller wants to move the EMI date","The caller asks for the interest rate","The caller asks how to prepay","The caller asks for a statement","The caller says they never took this loan","The caller has lost their job","The caller asks to stop all calls","The caller asks how you got their number","A child answers the phone","The call goes to voicemail","The caller hangs up mid-sentence","The caller asks about loan insurance","The caller wants to complain","The caller asks for the branch address","The caller threatens to complain to the RBI","The caller asks if the call is recorded","The caller says they already paid","The caller asks for a callback on Sunday","The caller is hard of hearing","The caller asks for their loan officer by name"];
+const STATE=c=>c.classList.contains('g')?['In the brief','var(--g)']:c.classList.contains('i')?['Inferred: a safe default','var(--y)']:(c.classList.contains('x')||c.classList.contains('o'))?['Not in the brief','var(--p)']:null;
+const tip=document.createElement('div');tip.className='tip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
+function hook(box,cols){if(!box)return;let cur=null;
+  const clear=()=>{if(!cur)return;[...box.children].forEach(c=>c.classList.remove('pop','near'));tip.classList.remove('on');cur=null};
+  box.addEventListener('pointerover',e=>{const c=e.target.closest('.cell');if(!c||c===cur)return;const st=STATE(c);if(!st){clear();return}
+    clear();cur=c;const kids=[...box.children],k=kids.indexOf(c);c.classList.add('pop');
+    kids.forEach((o,j)=>{if(j!==k&&Math.abs(j%cols-k%cols)<=1&&Math.abs(Math.floor(j/cols)-Math.floor(k/cols))<=1&&STATE(o))o.classList.add('near')});
+    const r=c.getBoundingClientRect();tip.innerHTML=`<small><i style="background:${st[1]}"></i>${st[0]}</small>${SIT[k]||''}`;
+    tip.style.left=Math.min(innerWidth-140,Math.max(140,r.left+r.width/2))+'px';tip.style.top=r.top+'px';tip.classList.add('on')});
+  box.addEventListener('pointerleave',clear);addEventListener('scroll',clear,{passive:true})}
+hook($('#field'),20);hook($('#g40'),8)})();
+
+/* ---------- ambient motion: cursor lamp, magnetic buttons, scroll-stretched shadows, drifting sheet ---------- */
+(()=>{if(reduce)return;const R=document.documentElement,body=document.body,sheet=$('.sheet'),te=$('footer h2 .te');
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* scroll: shadows stretch with speed and spring back; the hero sheet drifts slower than the page */
+let lastY=scrollY,sv=0,raf=0;
+function frame(){raf=0;const y=scrollY,v=y-lastY;lastY=y;const target=Math.max(-9,Math.min(9,v*.5));sv+=(target-sv)*.25;
+  if(Math.abs(sv)<.05&&v===0){sv=0}R.style.setProperty('--sv',sv.toFixed(2)+'px');
+  if(sheet&&y<innerHeight*1.3)sheet.style.translate=`0 ${(y*.06).toFixed(1)}px`;
+  if(sv!==0||v!==0)raf=requestAnimationFrame(frame)}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
+if(!fine)return;
+/* cursor: the graph paper darkens under a highlighter lamp, nearby buttons lean in, the footer word watches you */
+let mx=0,my=0,praf=0,btns=[],dirty=true;
+function move(){praf=0;if(dirty){btns=$$('.btn');dirty=false}R.style.setProperty('--mx',mx+'px');R.style.setProperty('--my',(my+scrollY)+'px');
+  for(const b of btns){const r=b.getBoundingClientRect();if(r.bottom<-80||r.top>innerHeight+80){if(b.style.translate)b.style.translate='';continue}
+    const cx=r.left+r.width/2,cy=r.top+r.height/2,dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy),reach=Math.max(r.width,r.height)/2+60;
+    if(d<reach&&!(mx>r.left&&mx<r.right&&my>r.top&&my<r.bottom)){const k=(1-d/reach)*12/d;b.style.translate=`${(dx*k).toFixed(1)}px ${(dy*k).toFixed(1)}px`}else if(b.style.translate)b.style.translate=''}
+  if(te){const r=te.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const dx=(mx-(r.left+r.width/2))/40;te.style.transform=`rotate(${(-3+Math.max(-5,Math.min(5,dx))).toFixed(2)}deg)`}}}
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;body.classList.add('lit');if(!praf)praf=requestAnimationFrame(move)},{passive:true});
+addEventListener('scroll',()=>{if(body.classList.contains('lit')&&!praf)praf=requestAnimationFrame(move)},{passive:true});
+document.addEventListener('pointerleave',()=>body.classList.remove('lit'));
+new MutationObserver(()=>{dirty=true}).observe(body,{childList:true,subtree:true})})();
 
 /* ---------- a note for whoever opens DevTools ---------- */
 console.log('%cHi, you opened DevTools.','font:700 16px system-ui;background:#FFE14D;padding:2px 6px');

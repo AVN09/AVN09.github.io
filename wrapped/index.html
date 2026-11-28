@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterboxd Wrapped 2026 · Aditya Neerukonda</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://avn09.github.io/wrapped/">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a vertical stack of full-bleed "reels", each its own colour world, like a Wrapped story you scroll instead of tap.
+   Deliberately single-theme: every reel sets its own background and ink, so the page looks the same on light or dark hosts. */
+:root {
+  color-scheme: dark;
+  --ink: #160c2b;          /* deep aubergine, text on bright reels */
+  --paper: #fff4e6;        /* warm off-white, text on dark reels */
+  --indigo: #22125a;
+  --tangerine: #ff5b2e;
+  --tangerine-deep: #b5330c;   /* tangerine dark enough to read as small text on paper */
+  --teal: #0b5d52;
+  --marigold: #ffc93c;
+  --plum: #4a1450;
+  --pink: #ff7ab8;
+  --sky: #9fd8ff;
+  --muted-on-dark: rgba(255,244,230,.72);
+  --muted-on-bright: rgba(22,12,43,.72);
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--indigo); color: var(--paper); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.reel { padding-block: clamp(56px, 9vw, 112px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 28px; position: relative; z-index: 1; }
+.tag { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: .92; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(56px, 13vw, 168px); }
+.r-open h1 { font-size: clamp(56px, min(13vw, 15vh), 168px); }
+.r-open .big { font-size: clamp(64px, min(16vw, 15vh), 200px); margin-bottom: .16em; }   /* room for the comma's tail above the text */
+.r-open .wrap { gap: clamp(14px, 2.4vh, 28px); }
+.reel.r-open { padding-block: clamp(56px, 8vh, 112px); }
+h2 { font-size: clamp(38px, 7.4vw, 92px); }
+h3 { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.6vw, 26px); margin: 0; letter-spacing: -.01em; }
+p { margin: 0; max-width: 62ch; }
+.lede { font-size: clamp(18px, 2.2vw, 22px); }
+.big { font-family: var(--display); font-weight: 800; font-size: clamp(64px, 16vw, 200px); line-height: .85; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; }
+.grid2 > *, .grid3 > * { min-width: 0; }
+.note { font-size: 13px; opacity: .75; }
+.stars { font-family: var(--mono); letter-spacing: .05em; white-space: nowrap; }
+
+/* REEL 1: opening */
+.r-open { background: var(--indigo); color: var(--paper); }
+.r-open .big { color: var(--marigold); }
+.strip { position: absolute; inset: auto 0 0 0; height: 44px; background: repeating-linear-gradient(90deg, var(--ink) 0 22px, transparent 22px 34px), var(--tangerine); opacity: .9; }
+.strip.top { inset: 0 0 auto 0; }
+.statrow { display: flex; flex-wrap: wrap; gap: 12px 36px; }
+.statrow div { display: grid; }
+.statrow b { font-family: var(--display); font-size: clamp(30px, 5vw, 48px); font-weight: 800; letter-spacing: -.03em; color: var(--paper); font-variant-numeric: tabular-nums; }
+.statrow span { font-size: 14px; color: var(--muted-on-dark); }
+
+/* REEL 2: ratings */
+.r-rate { background: var(--tangerine); color: var(--ink); }
+.hist { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; align-items: end; height: 260px; }
+.hist .col { display: grid; grid-template-rows: auto 1fr auto; height: 100%; align-items: end; text-align: center; gap: 6px; min-width: 0; }
+.hist .bar { background: var(--ink); border-radius: 6px 6px 0 0; width: 100%; }
+.hist .bar.hot { background: var(--paper); outline: 3px solid var(--ink); outline-offset: -3px; }
+.hist .v { font-family: var(--mono); font-size: 12px; }
+.hist .k { font-family: var(--mono); font-size: 12px; border-top: 2px solid var(--ink); padding-top: 6px; }
+
+/* REEL 3: languages */
+.r-lang { background: var(--teal); color: var(--paper); }
+.r-lang h2 em { font-style: normal; color: var(--marigold); }
+.bars { display: grid; gap: 10px; }
+.brow { display: grid; grid-template-columns: 110px 1fr 54px; gap: 12px; align-items: center; }
+.brow .lbl { font-weight: 600; overflow-wrap: anywhere; }
+.brow .track { height: 22px; background: rgba(255,244,230,.12); border-radius: 4px; overflow: hidden; }
+.brow .fill { height: 100%; background: var(--marigold); border-radius: 4px; }
+.brow .val { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--mono); font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid currentColor; }
+.callout { border: 2px solid currentColor; border-radius: 18px; padding: 20px 22px; display: grid; gap: 8px; }
+.callout .big { font-size: clamp(48px, 9vw, 96px); }
+
+/* REEL 4: genres */
+.r-genre { background: var(--marigold); color: var(--ink); }
+.gtable { display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.grow { display: grid; grid-template-columns: minmax(0, 1.6fr) 64px minmax(0, 2fr) 54px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(22,12,43,.25); }
+.grow .n { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+.grow .meter { height: 14px; background: rgba(22,12,43,.12); border-radius: 999px; position: relative; overflow: hidden; }
+.grow .meter i { position: absolute; inset: 0 auto 0 0; background: var(--ink); border-radius: 999px; }
+.grow .meter i.low { background: var(--tangerine); }
+.grow .avg { font-family: var(--mono); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.ghead { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; border-bottom: 2px solid var(--ink); }
+.gwrap { overflow-x: auto; }
+.gwrap .gtable { min-width: 460px; }
+
+/* REEL 5: time machine */
+.r-time { background: var(--plum); color: var(--paper); }
+.decades { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; height: 300px; }
+.decades .col { display: grid; grid-template-rows: auto 1fr auto auto; height: 100%; gap: 6px; text-align: center; min-width: 0; }
+.decades .col > div:nth-child(2) { display: flex; align-items: end; }
+.decades .bar { width: 100%; background: var(--pink); border-radius: 8px 8px 0 0; }
+.decades .avg { font-family: var(--display); font-weight: 800; font-size: clamp(18px, 3vw, 30px); }
+.decades .k { font-family: var(--mono); font-size: 12px; }
+.decades .c { font-family: var(--mono); font-size: 11px; color: var(--muted-on-dark); }
+
+/* REEL 6: directors */
+.r-dir { background: var(--paper); color: var(--ink); }
+.dlist { display: grid; gap: 0; }
+.drow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed rgba(22,12,43,.35); }
+.drow .nm { font-family: var(--display); font-weight: 600; font-size: clamp(18px, 2.4vw, 24px); }
+.drow .ct { font-family: var(--mono); font-size: 13px; color: var(--muted-on-bright); }
+.drow .sc { font-family: var(--mono); font-weight: 600; font-size: 18px; font-variant-numeric: tabular-nums; }
+.shame { background: var(--ink); color: var(--paper); border-radius: 20px; padding: 24px; display: grid; gap: 12px; }
+.shame .big { color: var(--tangerine); font-size: clamp(56px, 11vw, 120px); }
+.shame .drow { border-bottom-color: rgba(255,244,230,.3); }
+.shame .drow .ct { color: var(--muted-on-dark); }
+
+/* REEL 7: franchise decay */
+.r-fast { background: var(--ink); color: var(--paper); }
+.decay { display: grid; gap: 8px; }
+.drop { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 12px; align-items: center; }
+.drop .t { font-size: 15px; overflow-wrap: anywhere; }
+.drop .s { font-family: var(--mono); color: var(--marigold); text-align: right; }
+.drop .s .off { color: rgba(255,244,230,.22); }
+
+/* REEL 8: your words */
+.r-words { background: var(--sky); color: var(--ink); }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+.q { background: var(--paper); border-radius: 4px; padding: 22px 22px 18px; display: grid; gap: 12px; box-shadow: 6px 6px 0 var(--ink); min-width: 0; }
+.q blockquote { margin: 0; font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.35; letter-spacing: -.01em; }
+.q footer { font-family: var(--mono); font-size: 12px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* REEL 9: archetypes + hot takes */
+.r-taste { background: var(--indigo); color: var(--paper); }
+.stub { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 18px 20px; display: grid; gap: 8px; position: relative; min-width: 0;
+  -webkit-mask: radial-gradient(circle 10px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 10px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
+.stub .tag { color: var(--tangerine-deep); opacity: 1; }
+.stub { align-content: start; }
+.stub p { font-size: 14px; }
+.takes { display: grid; gap: 10px; }
+.take { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; border-bottom: 1px solid rgba(255,244,230,.2); padding: 10px 0; }
+.take span:first-child { font-size: 16px; }
+.take .stars { color: var(--marigold); }
+
+/* REEL 10: persona */
+.r-persona { background: var(--tangerine); color: var(--ink); text-align: left; }
+.r-persona h2 { font-size: clamp(44px, 9vw, 118px); }
+
+/* Outro */
+.r-end { background: var(--indigo); color: var(--paper); }
+.r-end h2 { color: var(--marigold); }
+.next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.next a { color: var(--paper); text-decoration: none; border: 1.5px solid rgba(255,244,230,.4); border-radius: 14px; padding: 16px; display: grid; gap: 4px; }
+.next a:hover, .next a:focus-visible { border-color: var(--marigold); outline: none; }
+.next a b { font-family: var(--display); font-size: 22px; letter-spacing: -.02em; }
+.next a span { font-size: 13px; color: var(--muted-on-dark); }
+footer.src { font-family: var(--mono); font-size: 11px; color: var(--muted-on-dark); line-height: 1.6; }
+
+/* Five ticket stubs: 3 + 2 on wide screens, 2 + 2 + 1 wide on tablets, so no card sits alone by accident. */
+@media (min-width: 880px) {
+  .r-taste .grid3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .r-taste .grid3 > .stub { grid-column: span 2; }
+  .r-taste .grid3 > .stub:nth-child(n+4) { grid-column: span 3; }
+}
+@media (min-width: 561px) and (max-width: 879px) {
+  .r-taste .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r-taste .grid3 > .stub:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .hist { height: 200px; gap: 3px; }
+  .hist .v, .hist .k { font-size: 10px; }
+  .brow { grid-template-columns: 84px 1fr 44px; }
+  .decades { height: 240px; gap: 5px; }
+  .drop { grid-template-columns: minmax(0, 1fr) 112px; }
+  .drop .s { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .strip { animation: roll 6s linear infinite; }
+  @keyframes roll { to { background-position: 34px 0, 0 0; } }
+}
+</style>
+</head><body>
+<a href="/" style="position:fixed;left:14px;top:14px;z-index:9;font:600 13px system-ui;background:#fff4e6;color:#160c2b;padding:8px 12px;border-radius:999px;text-decoration:none">← Back to Aditya's site</a>
+
+<!-- REEL 1 -->
+<section class="reel r-open" id="open">
+  <div class="strip top" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="tag">ERRIAN · Letterboxd · Wrapped 2026</div>
+    <h1>Your year<br>in the dark.</h1>
+    <div>
+      <div class="big num">1,410</div>
+      <p class="lede">films logged since you joined Letterboxd on 26 January 2026. You rated 1,408 of them, so you hold an opinion on nearly everything you've watched.</p>
+    </div>
+    <div class="statrow">
+      <div><b>~3,000</b><span>hours of screen, est.</span></div>
+      <div><b>~125</b><span>days, nonstop</span></div>
+      <div><b>24</b><span>languages, plus one film with no words</span></div>
+      <div><b>263</b><span>five-star films</span></div>
+    </div>
+    <p class="note">One more thing: 1,055 of those films were logged in July. Either you remembered your whole life in a month, or you skipped sleep.</p>
+  </div>
+  <div class="strip" aria-hidden="true"></div>
+</section>
+
+<!-- REEL 2 -->
+<section class="reel r-rate" id="ratings">
+  <div class="wrap">
+    <div class="tag">Reel 02 · How you rate</div>
+    <h2>Generous at the top. Brutal at the bottom.</h2>
+    <p class="lede">Your average is <b class="num">3.4★</b>. Your two favourite buttons are 3★ (the polite shrug) and 5★ (the full standing ovation). You hand out half-stars like a tax.</p>
+    <div class="hist" role="img" aria-label="Rating histogram: 0.5 stars 28 films, 1 star 61, 1.5 stars 56, 2 stars 99, 2.5 stars 92, 3 stars 321, 3.5 stars 123, 4 stars 292, 4.5 stars 73, 5 stars 263">
+      <div class="col"><span class="v">28</span><div style="display:flex;align-items:end"><div class="bar" style="height:8.7%;min-height:3px"></div></div><span class="k">½</span></div>
+      <div class="col"><span class="v">61</span><div style="display:flex;align-items:end"><div class="bar" style="height:19%"></div></div><span class="k">1</span></div>
+      <div class="col"><span class="v">56</span><div style="display:flex;align-items:end"><div class="bar" style="height:17.4%"></div></div><span class="k">1½</span></div>
+      <div class="col"><span class="v">99</span><div style="display:flex;align-items:end"><div class="bar" style="height:30.8%"></div></div><span class="k">2</span></div>
+      <div class="col"><span class="v">92</span><div style="display:flex;align-items:end"><div class="bar" style="height:28.7%"></div></div><span class="k">2½</span></div>
+      <div class="col"><span class="v">321</span><div style="display:flex;align-items:end"><div class="bar hot" style="height:100%"></div></div><span class="k">3</span></div>
+      <div class="col"><span class="v">123</span><div style="display:flex;align-items:end"><div class="bar" style="height:38.3%"></div></div><span class="k">3½</span></div>
+      <div class="col"><span class="v">292</span><div style="display:flex;align-items:end"><div class="bar" style="height:91%"></div></div><span class="k">4</span></div>
+      <div class="col"><span class="v">73</span><div style="display:flex;align-items:end"><div class="bar" style="height:22.7%"></div></div><span class="k">4½</span></div>
+      <div class="col"><span class="v">263</span><div style="display:flex;align-items:end"><div class="bar hot" style="height:81.9%"></div></div><span class="k">5</span></div>
+    </div>
+    <p>28 films got the half-star. 26 of them are Indian films, most of them big-star vehicles. The other two are <i>Heads of State</i> and <i>The Super Mario Galaxy Movie</i>, which wandered into the wrong room.</p>
+  </div>
+</section>
+
+<!-- REEL 3 -->
+<section class="reel r-lang" id="languages">
+  <div class="wrap">
+    <div class="tag">Reel 03 · Languages</div>
+    <h2>You speak four languages. You <em>watch</em> in twenty-four.</h2>
+    <div class="grid2">
+      <div class="bars" role="list" aria-label="Films by language">
+        <div class="brow" role="listitem"><span class="lbl">English</span><span class="track"><span class="fill" style="width:100%;display:block"></span></span><span class="val">667</span></div>
+        <div class="brow" role="listitem"><span class="lbl">Telugu</span><span class="track"><span class="fill" style="width:59.8%;display:block"></span></span><span class="val">399</span></div>
+        <div class="brow" role="listitem"><span class="lbl">Tamil</span><span class="track"><span class="fill" style="width:19.8%;display:block"></span></span><span class="val">132</span></div>
+        <div class="brow" role="listitem"><span class="lbl">Malayalam</span><span class="track"><span class="fill" style="width:10.2%;display:block"></span></span><span class="val">68</span></div>
+        <div class="brow" role="listitem"><span class="lbl">Hindi</span><span class="track"><span class="fill" style="width:9.6%;display:block"></span></span><span class="val">64</span></div>
+        <div class="brow" role="listitem"><span class="lbl">Japanese</span><span class="track"><span class="fill" style="width:2.4%;display:block"></span></span><span class="val">16</span></div>
+        <div class="brow" role="listitem"><span class="lbl">Korean</span><span class="track"><span class="fill" style="width:1.5%;display:block"></span></span><span class="val">10</span></div>
+        <div class="brow" role="listitem"><span class="lbl">French</span><span class="track"><span class="fill" style="width:1.4%;display:block"></span></span><span class="val">9</span></div>
+        <div class="brow" role="listitem"><span class="lbl">Kannada</span><span class="track"><span class="fill" style="width:1.2%;display:block"></span></span><span class="val">8</span></div>
+        <div class="brow" role="listitem"><span class="lbl">Spanish</span><span class="track"><span class="fill" style="width:1%;display:block"></span></span><span class="val">7</span></div>
+      </div>
+      <div style="display:grid;gap:18px;align-content:start">
+        <div class="callout">
+          <span class="tag">The subtitle bonus</span>
+          <div class="big num">3.93★</div>
+          <p>Your average for the 67 films from outside India and the English-speaking world. Indian films average <b class="num">3.19★</b>, English ones <b class="num">3.57★</b>. Turn on subtitles and you get happier.</p>
+        </div>
+        <div class="chips" aria-label="Rarer languages">
+          <span class="chip">Chinese 5</span><span class="chip">Portuguese 4</span><span class="chip">Norwegian 3</span><span class="chip">Arabic 2</span><span class="chip">Persian 2</span><span class="chip">Italian 2</span><span class="chip">Turkish 2</span><span class="chip">Thai</span><span class="chip">Marathi</span><span class="chip">Urdu</span><span class="chip">German</span><span class="chip">Punjabi</span><span class="chip">Danish</span><span class="chip">Sinhala</span><span class="chip">no words: Flow</span>
+        </div>
+        <p class="note">Every Arabic, Italian and Thai film you've logged got 5★. Small sample, perfect record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REEL 4 -->
+<section class="reel r-genre" id="genres">
+  <div class="wrap">
+    <div class="tag">Reel 04 · Genres</div>
+    <h2>You watch mass films the way people check an ex's Instagram.</h2>
+    <p class="lede">Action and mass entertainers are your most-watched genre by a mile (265 films) and your lowest-rated (2.9★). 50 of them got 1.5★ or less. You keep going back anyway.</p>
+    <div class="gwrap">
+      <div class="gtable">
+        <div class="grow ghead"><span>Genre</span><span class="n">Films</span><span>Average rating</span><span class="avg">Avg</span></div>
+        <div class="grow"><span>War</span><span class="n">20</span><span class="meter"><i style="width:78.4%"></i></span><span class="avg">3.92</span></div>
+        <div class="grow"><span>True stories &amp; biopics</span><span class="n">84</span><span class="meter"><i style="width:77.6%"></i></span><span class="avg">3.88</span></div>
+        <div class="grow"><span>Drama</span><span class="n">147</span><span class="meter"><i style="width:76%"></i></span><span class="avg">3.80</span></div>
+        <div class="grow"><span>Animation</span><span class="n">107</span><span class="meter"><i style="width:75.2%"></i></span><span class="avg">3.76</span></div>
+        <div class="grow"><span>Sci-fi &amp; fantasy</span><span class="n">76</span><span class="meter"><i style="width:74%"></i></span><span class="avg">3.70</span></div>
+        <div class="grow"><span>Romance</span><span class="n">155</span><span class="meter"><i style="width:72.2%"></i></span><span class="avg">3.61</span></div>
+        <div class="grow"><span>Crime &amp; gangsters</span><span class="n">80</span><span class="meter"><i style="width:69.6%"></i></span><span class="avg">3.48</span></div>
+        <div class="grow"><span>Thriller &amp; mystery</span><span class="n">99</span><span class="meter"><i style="width:66.8%"></i></span><span class="avg">3.34</span></div>
+        <div class="grow"><span>Comedy</span><span class="n">169</span><span class="meter"><i style="width:66.6%"></i></span><span class="avg">3.33</span></div>
+        <div class="grow"><span>Family &amp; adventure</span><span class="n">77</span><span class="meter"><i style="width:64.2%"></i></span><span class="avg">3.21</span></div>
+        <div class="grow"><span>Superheroes</span><span class="n">72</span><span class="meter"><i class="low" style="width:62.8%"></i></span><span class="avg">3.14</span></div>
+        <div class="grow"><span>Horror</span><span class="n">47</span><span class="meter"><i class="low" style="width:59.6%"></i></span><span class="avg">2.98</span></div>
+        <div class="grow"><span>Action &amp; mass</span><span class="n">265</span><span class="meter"><i class="low" style="width:58%"></i></span><span class="avg">2.90</span></div>
+      </div>
+    </div>
+    <p class="note">One main genre per film, tagged by Claude from film knowledge (the export has no genre data). Documentaries (5) and musicals (5) are left out as too few to judge.</p>
+  </div>
+</section>
+
+<!-- REEL 5 -->
+<section class="reel r-time" id="decades">
+  <div class="wrap">
+    <div class="tag">Reel 05 · The time machine</div>
+    <h2>Born in 2004. Convinced the best films came before you.</h2>
+    <p class="lede">The older the film, the higher you rate it. Every decade you go back, your rating goes up.</p>
+    <div class="decades" role="img" aria-label="Average rating by decade: before 1980 4.1 stars over 13 films, 1980s 4.24 over 19, 1990s 4.0 over 91, 2000s 3.81 over 289, 2010s 3.5 over 525, 2020s 2.88 over 471">
+      <div class="col"><span class="avg">4.1</span><div><div class="bar" style="height:82%"></div></div><span class="k">pre-80</span><span class="c">13 films</span></div>
+      <div class="col"><span class="avg">4.24</span><div><div class="bar" style="height:84.8%"></div></div><span class="k">1980s</span><span class="c">19</span></div>
+      <div class="col"><span class="avg">4.00</span><div><div class="bar" style="height:80%"></div></div><span class="k">1990s</span><span class="c">91</span></div>
+      <div class="col"><span class="avg">3.81</span><div><div class="bar" style="height:76.2%"></div></div><span class="k">2000s</span><span class="c">289</span></div>
+      <div class="col"><span class="avg">3.50</span><div><div class="bar" style="height:70%"></div></div><span class="k">2010s</span><span class="c">525</span></div>
+      <div class="col"><span class="avg">2.88</span><div><div class="bar" style="height:57.6%"></div></div><span class="k">2020s</span><span class="c">471</span></div>
+    </div>
+    <p>Part of this is survivor bias: you only seek out old films people still talk about, while new ones you watch at random. Your oldest 5★ is <i>Sherlock Jr.</i> (1924). Your review: “How did they even film this, so much creativity.”</p>
+  </div>
+</section>
+
+<!-- REEL 6 -->
+<section class="reel r-dir" id="directors">
+  <div class="wrap">
+    <div class="tag">Reel 06 · Directors</div>
+    <h2>Your hall of fame, and one long situationship.</h2>
+    <div class="grid2">
+      <div class="dlist">
+        <h3>Hall of fame</h3>
+        <div class="drow"><span class="nm">S. S. Rajamouli</span><span class="ct">12 films</span><span class="sc">4.54</span></div>
+        <div class="drow"><span class="nm">Christopher Nolan</span><span class="ct">11 films</span><span class="sc">4.23</span></div>
+        <div class="drow"><span class="nm">Martin Scorsese</span><span class="ct">9 films</span><span class="sc">4.22</span></div>
+        <div class="drow"><span class="nm">Sukumar</span><span class="ct">8 films</span><span class="sc">4.06</span></div>
+        <div class="drow"><span class="nm">Gautham Menon</span><span class="ct">6 films</span><span class="sc">3.92</span></div>
+        <div class="drow"><span class="nm">Steven Spielberg</span><span class="ct">10 films</span><span class="sc">3.75</span></div>
+        <p class="note" style="padding-top:10px">Rajamouli has never got below 3.5★ from you. Nolan would match him, except you gave <i>Tenet</i> 2★ and <i>Dunkirk</i> 2.5★.</p>
+      </div>
+      <div class="shame">
+        <span class="tag">Your most-watched director</span>
+        <div class="big num">27</div>
+        <h3>Puri Jagannadh films. Average: 2.56★.</h3>
+        <p>You've watched more of his films than Nolan's and Rajamouli's put together, and he hasn't earned a 5★ since <i>Neninthe</i>. <i>Liger</i> got the half-star. You will watch the next one.</p>
+        <div class="drow"><span class="nm" style="font-size:18px">Lokesh Kanagaraj</span><span class="ct">6 films</span><span class="sc">2.17</span></div>
+        <p class="note">Honourable mention: the whole Lokesh universe, minus <i>Kaithi</i>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REEL 7 -->
+<section class="reel r-fast" id="franchise">
+  <div class="wrap">
+    <div class="tag">Reel 07 · Franchise fatigue</div>
+    <h2>Family means nothing to you.</h2>
+    <p class="lede">You loved the first <i>Fast &amp; Furious</i>. Then they kept making them.</p>
+    <div class="decay">
+      <div class="drop"><span class="t">The Fast and the Furious (2001)</span><span class="s stars">★★★★★</span></div>
+      <div class="drop"><span class="t">Tokyo Drift (2006)</span><span class="s stars">★★★★★</span></div>
+      <div class="drop"><span class="t">Fast &amp; Furious (2009)</span><span class="s stars">★★½<span class="off">★★</span></span></div>
+      <div class="drop"><span class="t">Fast Five (2011)</span><span class="s stars">★★½<span class="off">★★</span></span></div>
+      <div class="drop"><span class="t">Fast &amp; Furious 6 (2013)</span><span class="s stars">★★★<span class="off">★★</span></span></div>
+      <div class="drop"><span class="t">Furious 7 (2015)</span><span class="s stars">★★<span class="off">★★★</span></span></div>
+      <div class="drop"><span class="t">The Fate of the Furious (2017)</span><span class="s stars">★<span class="off">★★★★</span></span></div>
+      <div class="drop"><span class="t">F9 (2021)</span><span class="s stars">★<span class="off">★★★★</span></span></div>
+      <div class="drop"><span class="t">Fast X (2023)</span><span class="s stars">★<span class="off">★★★★</span></span></div>
+    </div>
+    <p class="note">The same thing happened with <i>Mission: Impossible</i> (the final one got 1★), <i>Jumanji</i> (5★ for the original, 1★ for both reboots) and <i>Sonic</i> (3 → 2 → 1).</p>
+  </div>
+</section>
+
+<!-- REEL 8 -->
+<section class="reel r-words" id="words">
+  <div class="wrap">
+    <div class="tag">Reel 08 · In your own words</div>
+    <h2>You review films the way other people write in a diary.</h2>
+    <div class="quotes">
+      <figure class="q"><blockquote>“If you like someone say you like them, If you love someone say you love them. No point in hiding that feeling…”</blockquote><footer><span>The Perks of Being a Wallflower</span><span class="stars">★★★★</span></footer></figure>
+      <figure class="q"><blockquote>“We think one has many emotions, but what use to it, if you are only going to use three of them for most of the time, loneliness, sad and ambitious.”</blockquote><footer><span>There Will Be Blood</span><span class="stars">★★★★★</span></footer></figure>
+      <figure class="q"><blockquote>“Indian families post property distribution.”</blockquote><footer><span>Ran (Kurosawa, 1985)</span><span class="stars">★★★★</span></footer></figure>
+      <figure class="q"><blockquote>“Being lonely is not bad, being lonely for long is gonna screw you up.”</blockquote><footer><span>Taxi Driver</span><span class="stars">★★★</span></footer></figure>
+      <figure class="q"><blockquote>“Would rate it any day above Parasite.”</blockquote><footer><span>The Second Mother</span><span class="stars">★★★★★</span></footer></figure>
+      <figure class="q"><blockquote>“You do it, again and again, until you get what you've dreamt of. Epic.”</blockquote><footer><span>Tenzing</span><span class="stars">★★★★★</span></footer></figure>
+    </div>
+    <p>The words that keep coming back in your reviews: <b>love, lonely, life, whack</b>. A review section that swings between Dostoevsky and a group chat.</p>
+  </div>
+</section>
+
+<!-- REEL 9 -->
+<section class="reel r-taste" id="taste">
+  <div class="wrap">
+    <div class="tag">Reel 09 · What actually gets your 5 stars</div>
+    <h2>Five ticket stubs, one person.</h2>
+    <div class="grid3">
+      <div class="stub"><span class="tag">Admit one · Obsession</span><h3>Crime that eats people alive</h3><p>GoodFellas, Casino, The Departed, Se7en, Prisoners, Sicario, Oldboy, Vada Chennai</p></div>
+      <div class="stub"><span class="tag">Admit one · Ambition</span><h3>People who want it too much</h3><p>Whiplash, The Social Network, The Wolf of Wall Street, BlackBerry, The Brutalist, Nightcrawler</p></div>
+      <div class="stub"><span class="tag">Admit one · Warmth</span><h3>Small lives, big hearts</h3><p>Lady Bird, Shoplifters, Our Little Sister, Meiyazhagan, How to Make Millions Before Grandma Dies</p></div>
+      <div class="stub"><span class="tag">Admit one · Wonder</span><h3>Hand-drawn and handmade</h3><p>Princess Kaguya, Look Back, WALL·E, Ratatouille, Fantastic Mr. Fox, Sherlock Jr.</p></div>
+      <div class="stub"><span class="tag">Admit one · Home</span><h3>Telugu, when it's honest</h3><p>Swati Muthyam, Nuvvu Naaku Nachav, Anand, Ambajipeta Marriage Band, Godavari, Jersey</p></div>
+    </div>
+    <h3 style="margin-top:12px">Hot takes, in stars</h3>
+    <div class="takes">
+      <div class="take"><span>The Shawshank Redemption, Pulp Fiction and Schindler's List all got the same rating from you</span><span class="stars">★★★</span></div>
+      <div class="take"><span>The Adventures of Sharkboy and Lavagirl</span><span class="stars">★★★★★</span></div>
+      <div class="take"><span>Trolls Band Together</span><span class="stars">★★★★★</span></div>
+      <div class="take"><span>2001: A Space Odyssey (from a future astronaut, no less)</span><span class="stars">★★★</span></div>
+      <div class="take"><span>Spirited Away, which every animation lover is told to worship</span><span class="stars">★★★</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REEL 10 -->
+<section class="reel r-persona" id="persona">
+  <div class="wrap">
+    <div class="tag">Reel 10 · Your film personality</div>
+    <h2>The Tough-Love Critic</h2>
+    <p class="lede">You grew up on Telugu cinema and you hold it to the highest standard because you love it. You think old films are better and you're mostly right. You'll cry at a Japanese family drama on Tuesday and hate-watch a mass entertainer on Wednesday. Subtitles make you kinder. Sequels make you cruel.</p>
+    <div class="statrow" style="color:var(--ink)">
+      <div><b style="color:var(--ink)">4.54</b><span style="color:var(--muted-on-bright)">Rajamouli average</span></div>
+      <div><b style="color:var(--ink)">2.88</b><span style="color:var(--muted-on-bright)">2020s average</span></div>
+      <div><b style="color:var(--ink)">+0.74</b><span style="color:var(--muted-on-bright)">the subtitle bonus vs Indian films</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<section class="reel r-end" id="next">
+  <div class="wrap">
+    <div class="tag">Coming in 2027</div>
+    <h2>Your next reel is already on the watchlist.</h2>
+    <p class="lede">Only 13 of your films were made before 1980, and you rate old films highest. These three from your own watchlist fix that gap first.</p>
+    <div class="next">
+      <a href="https://letterboxd.com/film/rashomon/" target="_blank" rel="noopener"><b>Rashomon</b><span>Kurosawa, 1950. You liked Ran; this is where he started.</span></a>
+      <a href="https://letterboxd.com/film/mulholland-drive/" target="_blank" rel="noopener"><b>Mulholland Drive</b><span>Lynch, 2001. Your first Lynch.</span></a>
+      <a href="https://letterboxd.com/film/portrait-of-a-lady-on-fire/" target="_blank" rel="noopener"><b>Portrait of a Lady on Fire</b><span>Sciamma, 2019. French cinema averages 4.44★ from you.</span></a>
+    </div>
+    <footer class="src">Source: Letterboxd export for ERRIAN, 31 Oct 2026 (ratings, diary, reviews, likes, watchlist). Languages and main genres were tagged by Claude from film knowledge, because the export has no genre or language data and Wikidata was unavailable; a few obscure 2026 titles are best guesses. Director lists were matched by hand. Hours are estimated at about 2h10 per film. </footer>
+  </div>
+</section>
+</body></html>

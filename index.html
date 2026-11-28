@@ -1,744 +1,993 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Neerukonda · Customer Success Strategist, GreyLabs AI</title>
+<meta name="description" content="Aditya Neerukonda is a Customer Success Strategist at GreyLabs AI in Mumbai. He turns client briefs from banks and lenders into tested AI voice agents.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://avn09.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://avn09.github.io/">
+<meta property="og:site_name" content="Aditya Neerukonda">
+<meta property="og:title" content="Aditya Neerukonda: I find what a client's brief leaves out, then build the voice agent">
+<meta property="og:description" content="On one voice agent, the client's brief covered about 7 of the 40 situations real callers raised. I find those gaps before launch, then build and test the agent.">
+<meta property="og:image" content="https://avn09.github.io/og.png">
+<meta property="og:image:alt" content="A client brief marked up with highlighter. Seven situations are covered and thirty-three are missing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F4F1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Kalam:wght@400;700&family=Gurajada&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://avn09.github.io/#website","url":"https://avn09.github.io/","name":"Aditya Neerukonda","inLanguage":"en"},
+ {"@type":"ProfilePage","@id":"https://avn09.github.io/#profile","url":"https://avn09.github.io/","isPartOf":{"@id":"https://avn09.github.io/#website"},"mainEntity":{"@id":"https://avn09.github.io/#aditya"}},
+ {"@type":"Person","@id":"https://avn09.github.io/#aditya","name":"Aditya Neerukonda","jobTitle":"Customer Success Strategist",
+  "description":"Aditya Neerukonda is a Customer Success Strategist at GreyLabs AI in Mumbai who turns client briefs from banks and lenders into tested AI voice agents.",
+  "worksFor":{"@type":"Organization","name":"GreyLabs AI"},"workLocation":{"@type":"Place","name":"Mumbai, India"},
+  "alumniOf":{"@type":"CollegeOrUniversity","name":"Krea University"},"knowsLanguage":["Telugu","English","Hindi","Marathi"],
+  "knowsAbout":["AI voice agents","Prompt engineering","Large language models","Customer success","Design briefs"],
+  "sameAs":["https://www.linkedin.com/in/adityaneerukonda","https://letterboxd.com/errian/"]}
+]}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---------- tokens: 2 fonts, 6 sizes, 2 radii, one meaning per colour ---------- */
+:root{
+  --paper:#F2F4F1; --rule:#CFDAEA; --rule2:#AFC2DE; --ink:#18213F; --ink2:#4A5272; --white:#fff;
+  --g:#B6EE7E;   /* GIVEN · passed */
+  --y:#FFE14D;   /* INFERRED */
+  --p:#FF9AD0;   /* OPEN · not in the brief */
+  --pen:#C81F6C; /* my notes (darkened for 4.5:1 on white) */
+  --room:var(--y);
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
+  --r1:4px; --r2:10px; --sh:6px;
+  --t1:13px; --t2:16px; --t3:20px; --t4:32px; --t5:56px; --t6:clamp(44px,6vw,88px);
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --hand:"Kalam",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:20px}
+body{background:var(--paper);color:var(--ink);font:400 var(--t2)/1.55 var(--display);font-variation-settings:"opsz" 14;overflow-x:hidden;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px),linear-gradient(var(--rule2) 1px,transparent 1px),linear-gradient(90deg,var(--rule2) 1px,transparent 1px);
+  background-size:24px 24px,24px 24px,120px 120px,120px 120px;background-position:-1px -1px}
+a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.te{font-family:"Gurajada",var(--hand);font-size:1.3em;line-height:1}
+.hand{font-family:var(--hand);color:var(--pen);font-size:var(--t3);line-height:1.3}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+@media (max-width:520px){.wrap{padding:0 18px}}
+.big{font-variation-settings:"opsz" 96;font-weight:800;letter-spacing:-.035em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--white);padding:10px 14px;border-radius:var(--r2)}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
-  <title>Aditya Neerukonda</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+/* every clickable thing sits on a hard shadow and presses into the paper */
+.btn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:650 var(--t2) var(--display);padding:11px 16px;min-height:44px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);color:var(--ink);
+  box-shadow:var(--sh) var(--sh) 0 var(--ink);transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out),background 160ms ease}
+.btn.ink{background:var(--ink);color:var(--white)}
+.btn.sm{--sh:3px;padding:7px 12px;font-size:var(--t1);min-height:36px}
+.btn.sm::before{content:"";position:absolute;inset:-5px}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translate(-2px,-2px);box-shadow:calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--ink)}}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink);transition-duration:80ms}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.btn[disabled]{opacity:.45;pointer-events:none}
 
-  <!-- Favicons -->
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+/* ---------- header ---------- */
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
+.id a{text-decoration:none}
+.id .me{font-variation-settings:"opsz" 96;font-weight:800;font-size:var(--t3);letter-spacing:-.01em;display:block;line-height:1.1}
+.id .role{font-size:var(--t1);color:var(--ink2)}
+nav{display:flex;gap:18px;align-items:center;font-weight:600;font-size:var(--t1)}
+nav a{text-decoration:none;position:relative;padding:12px 0}
+nav a::after{content:"";position:absolute;left:-3px;right:-3px;bottom:12px;height:.55em;background:var(--room);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){nav a:hover::after{transform:scaleX(1)}}
+.acts{display:flex;gap:10px;align-items:center}
+.snd{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--ink);background:var(--white);position:relative}
+.snd::before{content:"";position:absolute;inset:-4px}
+.snd svg{width:18px;height:18px}
+.snd[aria-pressed=false] .on,.snd[aria-pressed=true] .off{display:none}
+.snd:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:900px){nav{display:none}}
+@media (max-width:520px){.acts .btn.cvb{display:none}}
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+/* ---------- hero ---------- */
+.hero{min-height:calc(100svh - 80px);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-bottom:30px}
+@media (max-width:940px){.hero{grid-template-columns:1fr;min-height:auto;gap:30px;padding:10px 0 20px}}
+h1{font-size:var(--t6);line-height:.93;text-wrap:balance}
+h1 .num{position:relative;white-space:nowrap}
+h1 .num::before{content:"";position:absolute;inset:.08em -.08em .02em;background:var(--p);z-index:-1;border-radius:var(--r1);transform:rotate(-1.2deg);clip-path:inset(0 100% 0 0);animation:swipe 600ms var(--ease-io) 900ms forwards}
+h1 .num.g::before{background:var(--g);animation-delay:600ms}
+.js h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise 560ms var(--ease-out) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes swipe{to{clip-path:inset(0 0 0 0)}}
+.lede{margin-top:22px;max-width:520px;font-size:var(--t3);line-height:1.45;color:var(--ink2)}
+.lede b{color:var(--ink);font-weight:650}
+.lede p+p{margin-top:10px}
+.hero .ctas{display:flex;gap:16px;align-items:center;margin-top:26px;flex-wrap:wrap}
 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+.sheet{background:var(--white);border:1.5px solid var(--ink);border-radius:var(--r2);padding:20px;box-shadow:var(--sh) var(--sh) 0 var(--ink);isolation:isolate;position:relative}
+.sheet .tag{font-size:var(--t1);font-weight:700;letter-spacing:.04em;color:var(--ink2);margin-top:12px}
+.sheet .tabs{display:flex;gap:8px;flex-wrap:wrap}
+.sheet .tabs .btn[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.brief{font-size:var(--t3);line-height:1.7;margin-top:8px;min-height:5.2em}
+.mk{position:relative;white-space:nowrap}
+.mk::before{content:"";position:absolute;inset:.18em -.16em .06em;border-radius:3px;z-index:-1;background:var(--c);transform:rotate(-.7deg);clip-path:inset(0 100% 0 0);transition:clip-path 420ms var(--ease-io)}
+.mk.on::before{clip-path:inset(0 0 0 0)}
+.mk[data-k=g]{--c:var(--g)} .mk[data-k=i]{--c:var(--y)}
+abbr{text-decoration:underline dotted;cursor:help}
+.field{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin-top:16px}
+.cell{aspect-ratio:1;border:1.5px solid var(--rule2);border-radius:3px;background:transparent;transform:scale(.55);opacity:.5;transition:background 200ms ease,border-color 200ms ease}
+.cell.g{background:var(--g);border-color:var(--ink);opacity:1;transform:none}
+.cell.i{background:var(--y);border-color:var(--ink);opacity:1;transform:none}
+.cell.x{background:var(--p);border-color:var(--ink);opacity:1;transform:none}
+.tally{display:flex;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap}
+.tally .n{font-variation-settings:"opsz" 96;font-weight:800;font-size:var(--t5);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;display:inline-block}
+.tally .of{font-size:var(--t3);font-weight:650}
+.tally .hand{flex-basis:100%}
+.asks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;min-height:30px}
+.ask{font:400 var(--t2) var(--hand);background:var(--p);padding:2px 9px;border-radius:var(--r1);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.key{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:var(--t1);color:var(--ink2)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px;display:inline-block}
 
-  <!-- =======================================================
-  * Template Name: Personal - v4.7.0
-  * Template URL: https://bootstrapmade.com/personal-free-resume-bootstrap-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+/* ---------- sections ---------- */
+section{padding:96px 0 48px;position:relative}
+.sh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sh h2{font-size:var(--t5);line-height:1;position:relative;display:inline-block}
+@media (max-width:520px){.sh h2{font-size:40px}}
+.sh h2::before{content:"";position:absolute;inset:.12em -.12em .02em;background:var(--room-c);z-index:-1;border-radius:var(--r1);transform:rotate(-1deg);clip-path:inset(0 100% 0 0);transition:clip-path 650ms var(--ease-io)}
+.sh.in h2::before{clip-path:inset(0 0 0 0)}
+.sub{margin-top:10px;max-width:62ch;color:var(--ink2);font-size:var(--t3);line-height:1.45}
+
+/* ---------- case players ---------- */
+.case{margin-top:56px}
+.case .head{display:flex;gap:18px;align-items:flex-start}
+.case .no{font-variation-settings:"opsz" 96;font-weight:800;font-size:var(--t5);line-height:.8;color:var(--pen)}
+.case h3{font-size:var(--t4);line-height:1.05;max-width:24ch}
+.case .role{font-size:var(--t3);color:var(--ink2);margin-top:8px;max-width:60ch;line-height:1.4}
+@media (max-width:520px){.case .head{flex-direction:column;gap:8px}.case .role{font-size:var(--t2)}}
+.summary{display:grid;grid-template-columns:repeat(5,auto);gap:0;margin-top:18px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);overflow:hidden}
+.summary div{padding:10px 14px;border-right:1px solid var(--rule2);font-size:var(--t1);line-height:1.4}
+.summary div:last-child{border-right:0}
+.summary dt{font-weight:800;letter-spacing:.05em;color:var(--ink2);font-size:var(--t1);text-transform:uppercase}
+@media (max-width:900px){.summary{grid-template-columns:1fr 1fr}.summary div{border-bottom:1px solid var(--rule2)}.summary div:last-child{grid-column:1/-1}}
+.player{margin-top:18px;display:grid;grid-template-columns:1.45fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);overflow:hidden}
+.stage{position:relative;min-height:440px;border-right:1.5px solid var(--ink);overflow:hidden;background:
+  linear-gradient(var(--rule) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/24px 24px,#FAFBFA}
+.layer{position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:scale(.98);transition:opacity 300ms ease,transform 400ms var(--ease-out);pointer-events:none}
+.layer.on{opacity:1;transform:none;pointer-events:auto}
+.beats{display:flex;flex-direction:column}
+.beat{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 18px;border-bottom:1px solid var(--rule2);position:relative;transition:background 160ms ease;min-height:44px}
+.beat .k{font:800 var(--t1) var(--display);width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background 200ms ease,color 200ms ease,transform 200ms var(--ease-out)}
+.beat .c{font-size:var(--t2);line-height:1.4;color:var(--ink2)}
+.beat[aria-current=true]{background:#F7F7F2}
+.beat[aria-current=true] .k{background:var(--ink);color:var(--white);transform:scale(1.1)}
+.beat[aria-current=true] .c{color:var(--ink);font-weight:600}
+.beat:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.beat .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--pen);width:0}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-top:1.5px solid var(--ink);margin-top:auto}
+.ctrl .hand{font-size:var(--t2)}
+/* phones: steps scroll sideways above the stage, layers stack in flow */
+@media (max-width:900px){
+  .player{grid-template-columns:1fr}
+  .beats{order:-1;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;border-bottom:1.5px solid var(--ink)}
+  .beat{flex:0 0 78%;scroll-snap-align:start;border-bottom:0;border-right:1px solid var(--rule2)}
+  .ctrl{flex:0 0 auto;border-top:0;margin:0;flex-direction:column;justify-content:center}
+  .ctrl .hand{display:none}
+  .stage{border-right:0;min-height:0}
+  .layer{position:relative;inset:auto;display:none;padding:20px 16px}
+  .layer.on{display:flex}
+}
+.lanes{display:grid;gap:12px;margin-top:16px}
+.lanes div{display:grid;grid-template-columns:90px 1fr;gap:14px;font-size:var(--t2);line-height:1.45}
+.lanes b{font-weight:800;font-size:var(--t1);letter-spacing:.05em;text-transform:uppercase;padding-top:2px}
+@media (max-width:520px){.lanes div{grid-template-columns:1fr;gap:2px}}
+.counter{font-variation-settings:"opsz" 96;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:.9;display:inline-block}
+.illus{position:absolute;right:12px;bottom:10px;font:700 var(--t1) var(--display);letter-spacing:.05em;color:var(--ink2);background:var(--paper);padding:2px 6px;border-radius:3px;border:1px solid var(--rule2);cursor:help}
+@media (max-width:900px){.illus{position:static;align-self:flex-start;margin-top:14px}}
+.caption{margin-bottom:16px}
+
+/* case 1 visuals */
+.grid40{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:420px}
+.grid40 .cell{border-radius:5px}
+.grid40 .cell.ring{box-shadow:0 0 0 3px var(--white),0 0 0 5px var(--pen)}
+.grid40 .cell.o{background:var(--p);border-color:var(--ink);opacity:1;transform:none}
+.splits{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.splits span{font:700 var(--t1) var(--display);padding:5px 10px;border:1.5px solid var(--ink);border-radius:var(--r1);box-shadow:2px 2px 0 var(--ink);background:var(--white)}
+.bots{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;max-width:460px}
+.bot{aspect-ratio:1;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);display:grid;place-items:center;font:700 var(--t1) var(--display);position:relative;box-shadow:3px 3px 0 var(--ink)}
+.bot.col{background:var(--paper)}
+.bot .badge{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:var(--t1);transform:scale(0)}
+.bot .badge.yes{background:var(--g)} .bot .badge.no{background:var(--pen);color:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:var(--t1);font-weight:600}
+.legend i{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:50%;vertical-align:-2px;margin-right:4px}
+.pdf{width:min(320px,100%);border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);padding:16px;position:relative}
+.pdf .row{display:flex;justify-content:space-between;gap:8px;font-size:var(--t1);padding:7px 0;border-bottom:1px dashed var(--rule2)}
+.pdf .row b{font-size:var(--t1);padding:1px 6px;border-radius:3px;border:1px solid var(--ink);white-space:nowrap;align-self:center}
+.pdf .row.bad{color:var(--pen)}
+.stamp{position:absolute;right:-10px;top:-16px;font:800 var(--t3) var(--display);color:var(--pen);border:3px solid var(--pen);padding:2px 10px;border-radius:var(--r1);transform:rotate(12deg) scale(0);background:var(--white)}
+.pdfbtns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.shake{animation:shake 320ms var(--ease-out)}
+@keyframes shake{20%{transform:translateX(-7px)}50%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+
+/* case 2 visuals */
+.pipe{display:flex;align-items:center;width:100%;justify-content:space-between}
+.node{flex:none;width:110px;min-height:96px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:3px 3px 0 var(--ink);padding:8px;font:700 var(--t1)/1.25 var(--display);display:flex;flex-direction:column;justify-content:space-between;transition:background 250ms ease,transform 250ms var(--ease-out)}
+.node small{font:400 var(--t1) var(--display);color:var(--ink2)}
+.node.lit{background:var(--y);transform:translateY(-4px)}
+.node.done{background:var(--g)}
+.link{flex:1;height:2px;background:var(--ink);position:relative;min-width:8px}
+.pkt{position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--pen);border:1.5px solid var(--ink);opacity:0}
+@media (max-width:640px){.pipe{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pipe .link{display:none}.node{width:auto}}
+.pages{position:relative;height:190px;width:100%}
+.pg{position:absolute;width:96px;height:116px;background:var(--white);border:1.5px solid var(--ink);border-radius:var(--r1);box-shadow:3px 3px 0 var(--ink);font:400 var(--t2)/1.2 var(--hand);padding:8px;transition:transform 700ms var(--ease-io),opacity 400ms ease}
+.checks{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;max-width:440px}
+.chk{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ink);background:var(--white);transform:scale(.6);transition:background 150ms ease}
+.chk.c{background:var(--pen)} .chk.h{background:var(--ink)} .chk.w{background:var(--rule2)} .chk.ok{background:var(--g)}
+.rubric{display:grid;gap:12px;width:100%;max-width:480px}
+.rubric div{display:grid;grid-template-columns:170px 1fr 40px;gap:10px;align-items:center;font-size:var(--t1);font-weight:600}
+@media (max-width:520px){.rubric div{grid-template-columns:1fr 40px}.rubric .tr{grid-column:1/-1;order:3}}
+.rubric .tr{height:16px;border:1.5px solid var(--ink);border-radius:3px;background:var(--white);overflow:hidden}
+.rubric .fl{height:100%;width:0;background:var(--g);transition:width 1100ms var(--ease-out)}
+.calls{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:440px}
+.call{aspect-ratio:1;border:1.5px solid var(--ink);border-radius:50%;background:var(--white);display:grid;place-items:center;font:700 10px var(--display)}
+.call.m{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--pen)}
+.call.ok{background:var(--g)}
+
+/* case 3 visuals */
+.chartwrap{display:flex;gap:22px;align-items:center;width:100%}
+@media (max-width:640px){.chartwrap{flex-direction:column;align-items:stretch}}
+.chart{flex:1;min-width:0;height:280px}
+@media (max-width:640px){.chart{height:200px}}
+.chart svg{width:100%;height:100%;overflow:visible}
+.readout{width:190px;flex:none}
+.readout .counter{font-size:var(--t6)}
+.readout .unit{font:700 var(--t1) var(--display);letter-spacing:.05em;color:var(--ink2);text-transform:uppercase}
+.formula{font:600 var(--t1)/1.6 var(--display);background:var(--white);border:1.5px solid var(--ink);border-radius:var(--r2);padding:10px 12px;box-shadow:3px 3px 0 var(--ink);max-width:420px;margin-bottom:14px}
+.formula i{font-style:normal;background:var(--y);padding:0 3px}
+
+/* client story */
+.grow{margin-top:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media (max-width:760px){.grow{grid-template-columns:1fr}}
+.gcard{border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);padding:24px}
+.gcard .counter{font-size:var(--t6)}
+.gcard .unit{display:block;margin-bottom:6px;font-weight:700;font-size:var(--t1);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.gcard p{margin-top:12px;font-size:var(--t2);line-height:1.5}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:16px;border-bottom:1.5px solid var(--ink)}
+.bars i{flex:1;background:var(--g);border:1.5px solid var(--ink);border-bottom:0;border-radius:3px 3px 0 0;height:4%;transition:height 700ms var(--ease-out)}
+.foot{margin-top:18px;font-size:var(--t1);color:var(--ink2);max-width:70ch}
+
+/* previous pages */
+.rail{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+@media (max-width:900px){.rail{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.rail{grid-template-columns:1fr}}
+.stop{padding:22px 18px 18px 0;position:relative}
+.stop::before{content:"";position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.stop .d{font:400 var(--t2) var(--hand);color:var(--pen)}
+.stop .n{font-variation-settings:"opsz" 96;font-weight:800;font-size:var(--t5);letter-spacing:-.04em;line-height:1;margin-top:6px;display:inline-block;background:linear-gradient(transparent 60%,var(--g) 60%);background-size:0 100%;background-repeat:no-repeat;transition:background-size 450ms var(--ease-io)}
+.stop.in .n{background-size:100% 100%}
+.stop h3{font-weight:750;font-size:var(--t2);margin-top:4px}
+.stop p{font-size:var(--t1);color:var(--ink2);margin-top:6px;line-height:1.5}
+details.room{margin-top:28px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink)}
+details.room summary{cursor:pointer;padding:16px 20px;font-weight:750;font-size:var(--t3);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.room summary::-webkit-details-marker{display:none}
+details.room summary::after{content:"+";font-size:var(--t4);line-height:1;transition:transform 200ms var(--ease-out)}
+details.room[open] summary::after{transform:rotate(45deg)}
+details.room .in{padding:0 20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:760px){details.room .in{grid-template-columns:1fr}}
+details.room p{font-size:var(--t2);line-height:1.5;max-width:56ch}
+details.room p+p{margin-top:10px}
+.rebuilt{border:1.5px dashed var(--ink2);border-radius:var(--r2);padding:16px;font-size:var(--t2);line-height:1.7;position:relative;isolation:isolate}
+.rebuilt .lab{font-weight:800;font-size:var(--t1);letter-spacing:.06em;color:var(--ink2);display:block;margin-bottom:6px}
+.rebuilt .mk::before{clip-path:none}
+.rebuilt .q{display:block;margin-top:8px;font:400 var(--t2) var(--hand);color:var(--pen)}
+
+/* how I work with AI */
+.work3{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);overflow:hidden;box-shadow:var(--sh) var(--sh) 0 var(--ink)}
+@media (max-width:760px){.work3{grid-template-columns:1fr}}
+.work3 div{padding:20px;border-right:1px solid var(--rule2)}
+.work3 div:last-child{border-right:0}
+@media (max-width:760px){.work3 div{border-right:0;border-bottom:1px solid var(--rule2)}}
+.work3 h3{font-weight:750;font-size:var(--t3)}
+.work3 p{font-size:var(--t2);color:var(--ink2);margin-top:6px;line-height:1.5}
+.work3 .ix{font-variation-settings:"opsz" 96;font-weight:800;font-size:var(--t4);color:var(--pen);line-height:1}
+
+/* about me as a brief */
+.about{margin-top:30px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);overflow:hidden}
+.arow{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 20px;border-bottom:1px solid var(--rule2);align-items:baseline}
+.arow:last-of-type{border-bottom:0}
+@media (max-width:520px){.arow{grid-template-columns:1fr;gap:6px}}
+.lbl{font:800 var(--t1) var(--display);letter-spacing:.05em;padding:3px 8px;border:1.5px solid var(--ink);border-radius:var(--r1);justify-self:start}
+.lbl.g{background:var(--g)} .lbl.i{background:var(--y)} .lbl.o{background:var(--p)}
+.arow p{font-size:var(--t3);line-height:1.4}
+.arow .hand{display:block;margin-top:4px;font-size:var(--t2)}
+.entity{padding:14px 20px;font-size:var(--t1);color:var(--ink2);background:var(--paper);border-top:1.5px solid var(--ink)}
+
+
+/* how I work with AI: one chat vs a system */
+.aiwrap{margin-top:30px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);overflow:hidden}
+.seg{display:flex;gap:0;border-bottom:1.5px solid var(--ink)}
+.seg button{all:unset;box-sizing:border-box;flex:1;text-align:center;cursor:pointer;padding:14px 12px;font:700 var(--t2) var(--display);min-height:48px;border-right:1.5px solid var(--ink);transition:background 160ms ease}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.seg button:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
+.aistage{position:relative;height:420px;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/24px 24px,#FAFBFA}
+@media (max-width:640px){.aistage{height:520px}}
+.aistage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.aistage svg line{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 6;opacity:0;transition:opacity 300ms ease}
+.aistage.sys svg line{opacity:1;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.an{position:absolute;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:transform 420ms var(--ease-out),opacity 260ms ease,left 520ms var(--ease-io),top 520ms var(--ease-io);border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);padding:10px 14px;box-shadow:3px 3px 0 var(--ink);text-align:center;font-weight:700;font-size:var(--t1);line-height:1.3;max-width:200px}
+.an small{display:block;font-weight:400;color:var(--ink2)}
+.an.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.an.chat{max-width:300px;font-size:var(--t2);font-weight:400;text-align:left;border-radius:16px 16px 16px 4px}
+.an.me{background:var(--y);font-size:var(--t2)}
+.an.gate{background:var(--p)}
+.an.mem{background:var(--g)}
+.aicap{padding:14px 20px;border-top:1.5px solid var(--ink);font-size:var(--t2);line-height:1.5;min-height:3.6em}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:26px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);overflow:hidden}
+@media (max-width:900px){.nums{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.nums{grid-template-columns:repeat(2,1fr)}}
+.nums details{border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+.nums summary{list-style:none;cursor:pointer;padding:16px 14px;min-height:120px}
+.nums summary::-webkit-details-marker{display:none}
+.nums .counter{font-size:var(--t4);display:block}
+.nums .lab{font-size:var(--t1);color:var(--ink2);line-height:1.35;display:block;margin-top:4px}
+.nums details p{padding:0 14px 14px;font-size:var(--t1);color:var(--ink2);line-height:1.45}
+.vs{margin-top:26px;border:1.5px solid var(--ink);border-radius:var(--r2);overflow:hidden;background:var(--white)}
+.vs .r{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule2)}
+.vs .r:last-child{border-bottom:0}
+.vs .r>div{padding:14px 18px;font-size:var(--t2);line-height:1.45}
+.vs .r>div:first-child{border-right:1px solid var(--rule2);color:var(--ink2)}
+.vs .h>div{font-weight:800;font-size:var(--t1);letter-spacing:.05em;text-transform:uppercase;color:var(--ink);background:var(--paper)}
+.vs small{display:block;font-size:var(--t1);color:var(--ink2);margin-top:4px}
+@media (max-width:640px){.vs .r{grid-template-columns:1fr}.vs .r>div:first-child{border-right:0;border-bottom:1px dashed var(--rule2)}.vs .h{display:none}.vs .r>div:first-child::before{content:"Most people: ";font-weight:700}.vs .r>div:last-child::before{content:"Me: ";font-weight:700}}
+.fine{margin-top:12px;font-size:var(--t1);color:var(--ink2)}
+
+
+/* my curiosity, wrapped: a tap-through story */
+.cw{margin-top:56px;display:grid;grid-template-columns:1fr minmax(320px,460px);gap:48px;align-items:center}
+.cw .intro{align-self:center}
+@media (max-width:900px){.cw{grid-template-columns:1fr;gap:0}}
+.cw h3.big{font-size:var(--t4);line-height:1.1}
+.story{position:relative;cursor:pointer;margin-top:20px;width:100%;max-width:460px;aspect-ratio:9/13;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:var(--sh) var(--sh) 0 var(--ink);user-select:none;-webkit-user-select:none;background:var(--ink)}
+@media (max-width:520px){.story{aspect-ratio:auto;height:min(640px,84svh)}}
+.bars2{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:5px;z-index:5}
+.bars2 i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars2 i b{display:block;height:100%;width:0;background:var(--white)}
+.bars2.dark i{background:rgba(24,33,63,.25)} .bars2.dark i b{background:var(--ink)}
+.card7{position:absolute;inset:0;padding:48px 26px 76px;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;transform:scale(.96);transition:opacity 260ms ease,transform 380ms var(--ease-out);pointer-events:none}
+.card7.on{opacity:1;transform:none;pointer-events:auto}
+.card7 .k{font-weight:800;font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase}
+.card7 .hugenum{font-variation-settings:"opsz" 96;font-weight:800;font-size:clamp(72px,16vw,128px);line-height:.85;letter-spacing:-.05em}
+.card7 h4{font-variation-settings:"opsz" 96;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1;letter-spacing:-.03em}
+.card7 p{font-size:var(--t3);line-height:1.35}
+.card7 .hand{font-size:var(--t3)}
+.card7 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card7 li{font-size:var(--t3);line-height:1.3;padding-left:26px;position:relative}
+.card7 li::before{content:"";position:absolute;left:0;top:.35em;width:14px;height:14px;border:2px solid currentColor;border-radius:3px}
+.c-ink{background:var(--ink);color:var(--white)} .c-ink .k{color:var(--y)}
+.c-y{background:var(--y);color:var(--ink)}
+.c-p{background:var(--p);color:var(--ink)}
+.c-g{background:var(--g);color:var(--ink)}
+.c-paper{background:var(--paper);color:var(--ink);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:24px 24px}
+.c-pen{background:var(--pen);color:var(--white)}
+.chipsx{display:flex;flex-wrap:wrap;gap:8px}
+.chipsx span{border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;font-weight:650;font-size:var(--t2)}
+.card7 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.card7 .btn{pointer-events:auto}
+.thread{position:relative;height:250px}
+.thread svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.thread path{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.card7.on .thread path{transition:stroke-dashoffset 2200ms var(--ease-io) 300ms;stroke-dashoffset:0}
+.tn{position:absolute;transform:translate(-50%,-50%);background:var(--white);border:1.5px solid var(--ink);border-radius:var(--r2);padding:6px 10px;font-weight:700;font-size:var(--t1);box-shadow:3px 3px 0 var(--ink);text-align:center;opacity:0;transition:opacity 300ms ease}
+.tn small{display:block;font-weight:400;color:var(--ink2)}
+.card7.on .tn{opacity:1}
+.tapzone{position:absolute;top:0;bottom:60px;width:35%;z-index:3;cursor:pointer}
+.tapzone.l{left:0} .tapzone.r{right:0;width:65%}
+.storyctl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;z-index:6}
+.storyctl button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--ink);border:1.5px solid var(--ink);font-weight:800;box-shadow:2px 2px 0 var(--ink);transition:transform 140ms var(--ease-out)}
+.storyctl button:active{transform:scale(.92)}
+.storyctl button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.storyctl .count{font-weight:700;font-size:var(--t1);background:rgba(255,255,255,.92);color:var(--ink);padding:4px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+
+/* blindspot */
+.bs{margin-top:30px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--white);box-shadow:var(--sh) var(--sh) 0 var(--ink);overflow:hidden}
+.bs-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1.5px solid var(--ink)}
+.bs-top h3{font-size:var(--t3);font-weight:800}
+.bs-top .meta{font-size:var(--t1);color:var(--ink2)}
+.bs-body{padding:22px 20px;min-height:380px}
+.bs-brief{border:1.5px dashed var(--ink2);border-radius:var(--r2);padding:14px 16px;background:#FAFBFA;position:relative;isolation:isolate}
+.bs-brief .t{font-weight:800;font-size:var(--t1);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.bs-brief ol{list-style:none;margin:8px 0 0;padding:0}
+.bs-brief li{font-size:var(--t2);line-height:1.45;padding:3px 0;position:relative}
+.bs-brief li b{font-weight:800;margin-right:8px;color:var(--ink2)}
+.bs-brief li .tx{position:relative}
+.bs-brief li .tx::before{content:"";position:absolute;inset:.15em -.15em .05em;z-index:-1;border-radius:3px;background:var(--c,transparent);clip-path:inset(0 100% 0 0);transition:clip-path 500ms var(--ease-io)}
+.bs-brief li.hit .tx::before{clip-path:inset(0 0 0 0)}
+.bs-dock{max-height:76px;overflow:hidden;cursor:pointer;transition:max-height 300ms var(--ease-out)}
+.bs-dock.open{max-height:400px}
+.bs-dots{display:flex;gap:6px;margin:16px 0 10px}
+.bs-dots i{width:22px;height:22px;border:1.5px solid var(--ink);border-radius:4px;display:inline-block;transition:background 200ms ease}
+.bs-dots i.cur{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--ink)}
+.bs-dots i.s2{background:var(--g)} .bs-dots i.s1{background:var(--y)} .bs-dots i.s0{background:var(--pen)}
+.caller{margin-top:8px;border:1.5px solid var(--ink);border-radius:var(--r2);padding:16px 18px;background:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+.caller .tag{font-weight:800;font-size:var(--t1);letter-spacing:.05em;color:var(--ink2)}
+.caller .line{font-size:var(--t3);line-height:1.4;margin-top:4px;font-weight:600}
+.labels3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media (max-width:520px){.labels3{gap:8px}}
+.lab3{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border:1.5px solid var(--ink);border-radius:var(--r2);padding:12px 8px;min-height:64px;font:800 var(--t2) var(--display);box-shadow:4px 4px 0 var(--ink);transition:transform 140ms var(--ease-out),box-shadow 140ms var(--ease-out);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.lab3 small{font-weight:400;font-size:var(--t1);color:var(--ink)}
+.lab3 .shape{width:34px;height:8px;border-radius:2px;background:var(--ink)}
+.lab3[data-l=I] .shape{background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 10px)}
+.lab3[data-l=O] .shape{background:transparent;border:2px solid var(--ink);border-radius:999px;height:12px}
+.lab3[data-l=G]{background:var(--g)} .lab3[data-l=I]{background:var(--y)} .lab3[data-l=O]{background:var(--p)}
+@media (hover:hover) and (pointer:fine){.lab3:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}}
+.lab3:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.lab3:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lab3[disabled]{opacity:.4;pointer-events:none}
+.reveal{margin-top:16px;min-height:5em}
+.agent{font-size:var(--t2);line-height:1.45}
+.agent .who{font-weight:800;font-size:var(--t1);letter-spacing:.05em;color:var(--ink2);display:block}
+.agent .said{position:relative;display:inline}
+.agent.struck .said{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2.5px}
+.why{font:400 var(--t3)/1.3 var(--hand);color:var(--pen);margin-top:8px}
+.verdict2{font-weight:800;font-size:var(--t2);margin-top:6px}
+.bs-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.bs-res .big2{font-size:var(--t4);line-height:1.1}
+.bs-row{display:flex;gap:6px;margin:14px 0}
+.bs-row i{width:34px;height:34px;border:1.5px solid var(--ink);border-radius:5px}
+.bs-row i.s2{background:var(--g)} .bs-row i.s1{background:var(--y)} .bs-row i.s0{background:var(--pen)}
+.howto{font-size:var(--t1);color:var(--ink2);line-height:1.6;margin-top:14px}
+.howto b{color:var(--ink)}
+
+footer{padding:110px 0 70px}
+footer h2{font-size:var(--t6);line-height:.92}
+footer h2 .te{color:var(--pen);display:inline-block;transform:rotate(-3deg)}
+.fl{display:grid;grid-template-columns:auto auto;gap:28px 60px;margin-top:36px;justify-content:start}
+@media (max-width:640px){.fl{grid-template-columns:1fr}}
+.fl h3{font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.fl .row{display:flex;gap:14px;flex-wrap:wrap}
+.copied{font:400 var(--t2) var(--hand);color:var(--pen);margin-left:6px}
+.legal{margin-top:48px;font-size:var(--t1);color:var(--ink2)}
+
+/* highlighter cursor: desktop only, hidden until the mouse moves */
+.cur{position:fixed;left:0;top:0;width:16px;height:26px;border-radius:2px 2px 4px 4px;background:var(--room);border:1.5px solid var(--ink);pointer-events:none;z-index:99;transition:background 300ms ease;display:none}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.js h1 .w{opacity:1;transform:none}h1 .num::before,.mk::before,.sh h2::before{clip-path:none!important}.cur{display:none!important}}
+</style>
 </head>
-
 <body>
+<a class="skip" href="#work">Skip to the work</a>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div class="wrap">
+<header class="top">
+  <div class="id"><a href="#top"><span class="me">aditya neerukonda</span></a></div>
+  <nav aria-label="Sections"><a href="#work">Case studies</a><a href="#growth">Clients</a><a href="#pages">Experience</a><a href="#ai">How I work</a><a href="#about">About</a><a href="#blindspot">Blindspot</a></nav>
+  <div class="acts">
+    <button class="snd" id="snd" aria-pressed="true" aria-label="Turn sound off"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="#18213F" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="#18213F" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <a class="btn sm cvb" href="cv.pdf">CV (PDF)</a>
+    <button class="btn sm ink copy-email">Email me</button>
+  </div>
+</header>
 
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="container">
-
-      <h1><a href="test/index.html">Aditya Neerukonda</a></h1>
-      <!-- Uncomment below if you prefer to use an image logo -->
-      <a href="index.html" class="mr-auto"><img src="assets/img/logo.png" alt="" class="img-fluid"></a> 
-      <h2>I'm a passionate <span>web developer</span> from Pune, India.</h2>
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link active" href="#header">Home</a></li>
-          <li><a class="nav-link" href="#about">About</a></li>
-          <li><a class="nav-link" href="#resume">Resume</a></li>
-          <li><a class="nav-link" href="#services">Services</a></li>
-          <li><a class="nav-link" href="#portfolio">Portfolio</a></li>
-          <li><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
-      <div class="social-links">
-        <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
-        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/aditya-neerukonda-7ba2a91b8" class="linkedin"><i class="bi bi-linkedin"></i></a>
-      </div>
-
+<main id="top">
+<div class="hero">
+  <div>
+    <h1 class="big" id="h1"><span class="w">One</span> <span class="w">brief</span> <span class="w">covered</span> <span class="num g"><span class="w">7&nbsp;of&nbsp;40</span></span> <span class="w">situations.</span> <span class="w">I</span> <span class="w">find</span> <span class="w">the</span> <span class="num"><span class="w">other&nbsp;33.</span></span></h1>
+    <div class="lede">
+      <p>I'm Aditya Neerukonda, a <b>Customer Success Strategist at GreyLabs AI</b> in Mumbai.</p>
+      <p>I turn briefs from banks and lenders into AI voice agents that make their phone calls. I also build the tools that test each agent before a real customer hears it.</p>
+      <p>In 2024, before GreyLabs AI, I wrote briefs for designers and writers at CLAY Design Strategy in Mumbai.</p>
     </div>
-  </header><!-- End Header -->
-
-  <!-- ======= About Section ======= -->
-  <section id="about" class="about">
-
-    <!-- ======= About Me ======= -->
-    <div class="about-me container">
-
-      <div class="section-title">
-        <h2>About</h2>
-        <p>Learn more about me</p>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-4" data-aos="fade-right">
-          <img src="assets/img/adityawppic.jpeg" class="img-fluid" alt="">
-        </div>
-        <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-          <h3>Full Stack  &amp; Android Developer</h3>
-          <p class="fst-italic">
-            Hello , I hope that you are doing well . Below are some details of mine .
-          </p>
-          <div class="row">
-            <div class="col-lg-6">
-              <ul>
-                <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>9th august</span></li>
-                <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Pune, India</span></li>
-                <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span><a href="avn09.github.io">avn09.github.io</a></span></li>
-
-              </ul>
-            </div>
-            <div class="col-lg-6">
-              <ul>
-                <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>avn09.rocks@gmail.com</span></li>
-                <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
-              </ul>
-            </div>
-          </div>
-          <p>
-             My name is Aditya Neerukonda, I am from Pune, India. I am a highschool senior. I know programming languages such as Python, CPP, Javascript, HTML, CSS, Kotlin, etc. My Projects lies in Data Science and Artifical Intelligence. 
-             I am also a Competitive Programmer, I have a 5 star in hackerrank. My extracurricular activities consist of music, volunteering, community work, movies, cooking, etc. I believe that technology should be used for the development of the world.
-          </p>
-        </div>
-      </div>
-
-    </div><!-- End About Me -->
-
-    <!-- ======= Counts ======= -->
-    <!-- <div class="counts container">
-
-      <div class="row">
-
-        <div class="col-lg-3 col-md-6">
-          <div class="count-box">
-            <i class="bi bi-emoji-smile"></i>
-            <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
-            <p>Happy Clients</p>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 mt-5 mt-md-0">
-          <div class="count-box">
-            <i class="bi bi-journal-richtext"></i>
-            <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-            <p>Projects</p>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-          <div class="count-box">
-            <i class="bi bi-headset"></i>
-            <span data-purecounter-start="0" data-purecounter-end="1463" data-purecounter-duration="1" class="purecounter"></span>
-            <p>Hours Of Support</p>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-          <div class="count-box">
-            <i class="bi bi-award"></i>
-            <span data-purecounter-start="0" data-purecounter-end="24" data-purecounter-duration="1" class="purecounter"></span>
-            <p>Awards</p>
-          </div>
-        </div>
-
-      </div>
-
-    </div>End Counts -->
-
-    <!-- ======= Skills  ======= -->
-    <div class="skills container">
-
-      <div class="section-title">
-        <h2>Skills</h2>
-      </div>
-
-      <div class="row skills-content">
-
-        <div class="col-lg-6">
-
-          <div class="progress">
-            <span class="skill">HTML / CSS <i class="val">100%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-
-          <div class="progress">
-            <span class="skill">SASS <i class="val">90%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-
-          <div class="progress">
-            <span class="skill">JavaScript <i class="val">75%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="col-lg-6">
-
-          <div class="progress">
-            <span class="skill">React <i class="val">80%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-
-          <div class="progress">
-            <span class="skill">Android App <i class="val">90%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-
-          <div class="progress">
-            <span class="skill">Photoshop <i class="val">55%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div><!-- End Skills -->
-
-    <!-- ======= Interests ======= -->
-    <div class="interests container">
-
-      <div class="section-title">
-        <h2>Interests</h2>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-3 col-md-4">
-          <div class="icon-box">
-            <i class="bi bi-app-indicator" style="color: #ffbb2c;"></i>
-            <h3>Artificial Intelligence</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
-          <div class="icon-box">
-            <i class="ri-database-2-fill" style="color: #5578ff;"></i>
-            <h3>Databases</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
-          <div class="icon-box">
-            <i class="ri-calendar-todo-line" style="color: #e80368;"></i>
-            <h3>Web Development</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4 mt-lg-0">
-          <div class="icon-box">
-            <i class="bi bi-device-ssd" style="color: #e361ff;"></i>
-            <h3>Ethical Hacking</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="bi bi-diagram-3-fill" style="color: #47aeff;"></i>
-            <h3>Cybersecurity</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="ri-gradienter-line" style="color: #ffa76e;"></i>
-            <h3>Data Science</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="ri-file-list-3-line" style="color: #11dbcf;"></i>
-            <h3>Game and Animation</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="ri-price-tag-2-line" style="color: #4233ff;"></i>
-            <h3>Machine Learning</h3>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- End Interests -->
-
-    <!-- ======= Testimonials ======= -->
-    <!-- <div class="testimonials container">
-
-      <div class="section-title">
-        <h2>Testimonials</h2>
-      </div>
-
-      <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
-        <div class="swiper-wrapper">
-
-          <div class="swiper-slide">
-            <div class="testimonial-item">
-              <p>
-                <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-              </p>
-              <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-              <h3>Saul Goodman</h3>
-              <h4>Ceo &amp; Founder</h4>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="testimonial-item">
-              <p>
-                <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.
-                <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-              </p>
-              <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-              <h3>Sara Wilsson</h3>
-              <h4>Designer</h4>
-            </div>
-          </div>>
-
-          <div class="swiper-slide">
-            <div class="testimonial-item">
-              <p>
-                <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.
-                <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-              </p>
-              <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-              <h3>Jena Karlis</h3>
-              <h4>Store Owner</h4>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="testimonial-item">
-              <p>
-                <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.
-                <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-              </p>
-              <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-              <h3>Matt Brandon</h3>
-              <h4>Freelancer</h4>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="testimonial-item">
-              <p>
-                <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.
-                <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-              </p>
-              <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-              <h3>John Larson</h3>
-              <h4>Entrepreneur</h4>
-            </div>
-          </div>End testimonial item -->
-
-        </div>
-        <div class="swiper-pagination"></div>
-      </div>
-
-      <div class="owl-carousel testimonials-carousel">
-
-      </div>
-
-    </div><!-- End Testimonials  -->
-
-  </section><!-- End About Section -->
-
-  <!-- ======= Resume Section ======= -->
-  <section id="resume" class="resume">
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Resume</h2>
-        <p>Check My Resume</p>
-      </div>
-      <div class="resume-img">
-        <img src="./assets/img/0001.jpg" alt="resume" download="photo">
-      </div>
-
-      <!-- <div class="row">
-        <div class="col-lg-6">
-          <h3 class="resume-title">Sumary</h3>
-          <div class="resume-item pb-0">
-            <h4>Alice Barkley</h4>
-            <p><em>Innovative and deadline-driven Graphic Designer with 3+ years of experience designing and developing user-centered digital/print marketing material from initial concept to final, polished deliverable.</em></p>
-            <p>
-            <ul>
-              <li>Portland par 127,Orlando, FL</li>
-              <li>(123) 456-7891</li>
-              <li>alice.barkley@example.com</li>
-            </ul>
-            </p>
-          </div>
-
-          <h3 class="resume-title">Education</h3>
-          <div class="resume-item">
-            <h4>Master of Fine Arts &amp; Graphic Design</h4>
-            <h5>2015 - 2016</h5>
-            <p><em>Rochester Institute of Technology, Rochester, NY</em></p>
-            <p>Qui deserunt veniam. Et sed aliquam labore tempore sed quisquam iusto autem sit. Ea vero voluptatum qui ut dignissimos deleniti nerada porti sand markend</p>
-          </div>
-          <div class="resume-item">
-            <h4>Bachelor of Fine Arts &amp; Graphic Design</h4>
-            <h5>2010 - 2014</h5>
-            <p><em>Rochester Institute of Technology, Rochester, NY</em></p>
-            <p>Quia nobis sequi est occaecati aut. Repudiandae et iusto quae reiciendis et quis Eius vel ratione eius unde vitae rerum voluptates asperiores voluptatem Earum molestiae consequatur neque etlon sader mart dila</p>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <h3 class="resume-title">Professional Experience</h3>
-          <div class="resume-item">
-            <h4>Senior graphic design specialist</h4>
-            <h5>2019 - Present</h5>
-            <p><em>Experion, New York, NY </em></p>
-            <p>
-            <ul>
-              <li>Lead in the design, development, and implementation of the graphic, layout, and production communication materials</li>
-              <li>Delegate tasks to the 7 members of the design team and provide counsel on all aspects of the project. </li>
-              <li>Supervise the assessment of all graphic materials in order to ensure quality and accuracy of the design</li>
-              <li>Oversee the efficient use of production project budgets ranging from $2,000 - $25,000</li>
-            </ul>
-            </p>
-          </div>
-          <div class="resume-item">
-            <h4>Graphic design specialist</h4>
-            <h5>2017 - 2018</h5>
-            <p><em>Stepping Stone Advertising, New York, NY</em></p>
-            <p>
-            <ul>
-              <li>Developed numerous marketing programs (logos, brochures,infographics, presentations, and advertisements).</li>
-              <li>Managed up to 5 projects or tasks at a given time while under pressure</li>
-              <li>Recommended and consulted with clients on the most appropriate graphic design</li>
-              <li>Created 4+ design presentations and proposals a month for clients and account managers</li>
-            </ul>
-            </p>
-          </div>
-        </div>
-      </div>
-<--End Resume Section -->
+    <div class="ctas"><button class="btn ink copy-email">Email me</button><span class="hand"><span lang="te" class="te" title="Telugu for 'Shall we?'">చేద్దామా?</span> (Telugu for "shall we?")</span></div>
+  </div>
+  <div class="sheet" role="img" aria-label="A sample client brief with its covered phrases highlighted in green. A counter reads 7 of 40 situations covered, and a pen note says 33 are not in the brief. Question chips list what the brief forgot to answer.">
+    <div class="tabs" role="group" aria-label="Pick a sample brief">
+      <button class="btn sm" aria-pressed="true" data-b="0">A lender's voicebot</button><button class="btn sm" aria-pressed="false" data-b="1">A college's ad campaign</button><button class="btn sm" aria-pressed="false" data-b="2">This website</button>
     </div>
-  </section>
+    <div class="tag">SAMPLE BRIEF · written for this site, not a client's text</div>
+    <p class="brief" id="brief"></p>
+    <div class="field" id="field" aria-hidden="true"></div>
+    <div class="tally"><span class="n" id="tn">0</span><span class="of">of 40 situations covered</span><span class="hand" id="tl"></span></div>
+    <div class="asks" id="asks"></div>
+    <div class="key" aria-hidden="true"><span><i style="background:var(--g)"></i>Given: the client said it</span><span><i style="background:var(--y)"></i>Inferred: I filled in a safe default</span><span><i style="background:var(--p)"></i>Open: the client still has to answer</span><span style="color:var(--pen);font-family:var(--hand);font-size:var(--t2)">Pink handwriting: my notes</span></div>
+  </div>
+</div>
 
-  <!-- ======= Services Section ======= -->
-  <section id="services" class="services">
-    <div class="container">
+<!-- ============ WORK ============ -->
+<section id="work" data-room="var(--y)">
+  <div class="sh" style="--room-c:var(--y)"><h2 class="big">Case studies</h2></div>
+  <p class="sub">Here are three problems from my work at GreyLabs AI, shown step by step. Each one ends with what the client got, what I built, and the design choice I made. Press play, or click any step.</p>
 
-      <div class="section-title">
-        <h2>Services</h2>
-        <p>My Services</p>
+  <!-- CASE 01 -->
+  <article class="case" id="c1">
+    <div class="head"><span class="no" aria-hidden="true">01</span><div><h3 class="big">The brief covered 7 situations. Real calls had 40.</h3><p class="role">I built a check that finds what a client's brief leaves out, before anyone writes the agent's prompts.</p></div></div>
+    <dl class="summary"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>Me, inside the customer success team</dd></div><div><dt>My role</dt><dd>I designed the method and wrote the PDF builder.</dd></div><div><dt>Tools</dt><dd>Python, a plain-text checklist file (YAML), and a library of 15 groups of call situations</dd></div><div><dt>Outcome</dt><dd>Every open question now reaches the client with my recommended answer attached, before the bot is built.</dd></div></dl>
+    <div class="player">
+      <div class="stage">
+        <div class="layer" data-l="grid" role="img" aria-label="A grid of 40 squares, one per call situation. Seven are green because the brief covered them, and 33 are pink because they first showed up on live calls."><div class="grid40" id="g40"></div><div class="splits" id="splits"></div><span class="illus" id="c1il" title="These numbers are made up to show how the method works. The method is the one I use at work.">ILLUSTRATIVE · real method, made-up split</span></div>
+        <div class="layer" data-l="bots" role="img" aria-label="A row of the company's voice agents. One has a crisis exit, and every debt-collection agent is missing one. The number of agents shown is illustrative."><p class="hand caption">Which agents have a safe exit for a caller in crisis?</p><div class="bots" id="bots"></div><div class="legend"><span><i style="background:var(--g)"></i>has a crisis exit</span><span><i style="background:var(--paper)"></i>debt-collection agent</span></div><span class="illus" title="The finding is real. The number of bots drawn is made up.">ILLUSTRATIVE · real finding, made-up agent count</span></div>
+        <div class="layer" data-l="pdf"><div class="pdf" id="pdf"><b style="font-size:var(--t2)">Client confirmation pack</b>
+          <div class="row"><span>Greeting and identity</span><b style="background:var(--g)">GIVEN</b></div>
+          <div class="row"><span>The wrong person answers</span><b style="background:var(--y)">INFERRED</b></div>
+          <div class="row bad" id="badrow"><span>"Are you a robot?"</span><b style="background:var(--p)">OPEN · no answer yet</b></div>
+          <div class="stamp" id="stamp">BUILT</div></div>
+          <div class="pdfbtns"><button class="btn ink" id="build">Build the PDF</button><button class="btn" id="rec" disabled>Add my recommendation</button></div>
+          <p class="hand" id="pdfcap" aria-live="polite" style="margin-top:12px;min-height:1.3em"></p></div>
       </div>
-
-      <div class="row">
-        <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-          <div class="icon-box">
-            <div class="icon"><i class="bx bxl-dribbble"></i></div>
-            <h4><a href="">Lorem Ipsum</a></h4>
-            <p>Voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi</p>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0">
-          <div class="icon-box">
-            <div class="icon"><i class="bx bx-file"></i></div>
-            <h4><a href="">Sed ut perspiciatis</a></h4>
-            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore</p>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0">
-          <div class="icon-box">
-            <div class="icon"><i class="bx bx-tachometer"></i></div>
-            <h4><a href="">Magni Dolores</a></h4>
-            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4">
-          <div class="icon-box">
-            <div class="icon"><i class="bx bx-world"></i></div>
-            <h4><a href="">Nemo Enim</a></h4>
-            <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis</p>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4">
-          <div class="icon-box">
-            <div class="icon"><i class="bx bx-slideshow"></i></div>
-            <h4><a href="">Dele cardo</a></h4>
-            <p>Quis consequatur saepe eligendi voluptatem consequatur dolor consequuntur</p>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4">
-          <div class="icon-box">
-            <div class="icon"><i class="bx bx-arch"></i></div>
-            <h4><a href="">Divera don</a></h4>
-            <p>Modi nostrum vel laborum. Porro fugit error sit minus sapiente sit aspernatur</p>
-          </div>
-        </div>
-
+      <div class="beats" data-case="c1">
+        <button class="beat"><span class="k">1</span><span class="c">The client's script covered about 7 of the 40 situations this bot later met on real calls.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">2</span><span class="c">Before this check, the team found the other 33 one live call at a time, after customers had hit them.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">3</span><span class="c">Now, the day a brief arrives, I check it against 15 groups of call situations and label each one given, inferred or open.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">4</span><span class="c">I never quietly fill in eight questions, because the company's own agents already answer them in opposite ways.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">5</span><span class="c">Only one company agent had a safe exit for callers in crisis, and no debt-collection agent had one.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">6</span><span class="c">The client's PDF refuses to build until every open question has my recommended answer, so try leaving one blank.</span><span class="bar"></span></button>
+        <div class="ctrl"><button class="btn sm play">Pause</button><span class="hand">click any step</span></div>
       </div>
-
     </div>
-  </section><!-- End Services Section -->
+    <p class="sr" aria-live="polite" data-live></p>
+    <div class="lanes"><div><b>Client</b><span>The client sees every gap in their brief before launch, each with an answer I recommend, instead of finding it on a live call.</span></div><div><b>Build</b><span>I wrote a Python builder that turns the checklist into a client PDF and refuses to build if an open question is blank.</span></div><div><b>Design</b><span>I report three honest counts, not one flattering "completeness score", because a single score hides what is still open.</span></div></div>
+  </article>
 
-  <!-- ======= Portfolio Section ======= -->
-  <section id="portfolio" class="portfolio">
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Portfolio</h2>
-        <p>My Works</p>
+  <!-- CASE 02 -->
+  <article class="case" id="c2">
+    <div class="head"><span class="no" aria-hidden="true">02</span><div><h3 class="big">My tool writes an agent, then tries breaking it.</h3><p class="role">I built a tool that turns a client's brief into a voice agent and tests it before any customer hears it.</p></div></div>
+    <dl class="summary"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>Me, inside the customer success team</dd></div><div><dt>My role</dt><dd>I designed the pipeline and the test system, and built and deployed both.</dd></div><div><dt>Tools</dt><dd>Prompt engineering, two large language models (LLMs): Gemini 2.5 Flash and GPT-4.1-mini, plus Python, React and Vercel</dd></div><div><dt>Outcome</dt><dd>I deployed it on Vercel with 17 automated tests. On a real client brief, it passed 18 of 19 checks.</dd></div></dl>
+    <div class="player">
+      <div class="stage">
+        <div class="layer" data-l="pages"><p class="hand caption" id="pcap"></p><div class="pages" id="pages"></div></div>
+        <div class="layer" data-l="pipe" role="img" aria-label="Four boxes in a row. Three Gemini steps write the agent, and a fourth step in plain code assembles it into one file."><div class="pipe" id="pipe"></div><p class="hand" style="margin-top:22px" id="pipecap"></p></div>
+        <div class="layer" data-l="val"><p class="hand caption">The validator is plain Python. It runs more than 20 checks in about half a second.</p><div class="checks" id="checks"></div><div class="legend"><span><i style="background:var(--pen)"></i>critical</span><span><i style="background:var(--ink)"></i>high</span><span><i style="background:var(--rule2)"></i>warning</span><span><i style="background:var(--g)"></i>passed</span></div></div>
+        <div class="layer" data-l="eval"><p class="hand caption">A second model scores the agent out of 100 in about 15 seconds.</p><div class="rubric" id="rubric"></div><span class="illus" title="The three rubrics are real. The scores shown are made up.">ILLUSTRATIVE · real rubrics, made-up scores</span></div>
+        <div class="layer" data-l="sim" role="img" aria-label="A grid of 20 simulated calls. Five always run: wrong person, right person, abuse, do-not-call and a child answering."><p class="hand caption">The simulator plays every role across 20 practice calls in two to three minutes.</p><div class="calls" id="calls"></div><div class="legend"><span><i style="box-shadow:0 0 0 2px #fff,0 0 0 3px var(--pen)"></i>always runs (5)</span><span><i style="background:var(--g)"></i>passed</span></div></div>
       </div>
-
-      <div class="row">
-        <div class="col-lg-12 d-flex justify-content-center">
-          <ul id="portfolio-flters">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-app">App</li>
-            <li data-filter=".filter-card">Card</li>
-            <li data-filter=".filter-web">Web</li>
-          </ul>
-        </div>
+      <div class="beats" data-case="c2">
+        <button class="beat"><span class="k">1</span><span class="c">Writing the prompts for one agent by hand took hours, and the rules lived in several separate guides.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">2</span><span class="c">I give the model the whole rulebook every time, because fetching only the matching parts (called RAG) can miss a rule.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">3</span><span class="c">Three calls to Google's Gemini model plan the call flow, personality and prompts, and plain code joins them.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">4</span><span class="c">A validator, which is a plain-code rule checker, runs more than 20 structure checks in about half a second.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">5</span><span class="c">An evaluator, which is a second AI model, grades the agent out of 100 on rules, natural speech and call results.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">6</span><span class="c">A simulator plays 20 practice calls, and five of them always run, such as a child answering the phone.</span><span class="bar"></span></button>
+        <div class="ctrl"><button class="btn sm play">Pause</button><span class="hand">click any step</span></div>
       </div>
-
-      <div class="row portfolio-container">
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>App 1</h4>
-              <p>App</p>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 1"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Web 3</h4>
-              <p>Web</p>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>App 2</h4>
-              <p>App</p>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Card 2</h4>
-              <p>Card</p>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-4.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Web 2</h4>
-              <p>Web</p>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>App 3</h4>
-              <p>App</p>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-6.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/portfolio-7.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Card 1</h4>
-              <p>Card</p>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-7.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 1"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/portfolio-8.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Card 3</h4>
-              <p>Card</p>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-m.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 3"><i class="bx bx-plus" ></i></a>
-                <a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/portfolio-m.jpeg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Web 3</h4>
-              <p>Web</p>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-9.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
     </div>
-  </section><!-- End Portfolio Section -->
+    <p class="sr" aria-live="polite" data-live></p>
+    <div class="lanes"><div><b>Client</b><span>A client's brief becomes a voice agent that has passed 20 practice calls, so I catch mistakes before customers do.</span></div><div><b>Build</b><span>I built a three-step Gemini pipeline that writes the agent, plus a Python validator, an AI grader and a call simulator.</span></div><div><b>Design</b><span>I chose to send the whole rulebook instead of matching parts, because a bank's agent can't miss a single safety rule.</span></div></div>
+  </article>
 
-  <!-- ======= Contact Section ======= -->
-  <section id="contact" class="contact">
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Contact</h2>
-        <p>Contact Me</p>
-      </div>
-
-      <div class="row mt-2">
-
-        <div class="col-md-6 d-flex align-items-stretch">
-          <div class="info-box">
-            <i class="bx bx-map"></i>
-            <h3>My Address</h3>
-            <p>A108 Adam Street, New York, NY 535022</p>
-          </div>
-        </div>
-
-        <div class="col-md-6 mt-4 mt-md-0 d-flex align-items-stretch">
-          <div class="info-box">
-            <i class="bx bx-share-alt"></i>
-            <h3>Social Profiles</h3>
-            <div class="social-links">
-              <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
-              <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-              <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-              <a href="#" class="google-plus"><i class="bi bi-skype"></i></a>
-              <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 mt-4 d-flex align-items-stretch">
-          <div class="info-box">
-            <i class="bx bx-envelope"></i>
-            <h3>Email Me</h3>
-            <p>contact@example.com</p>
-          </div>
-        </div>
-        <div class="col-md-6 mt-4 d-flex align-items-stretch">
-          <div class="info-box">
-            <i class="bx bx-phone-call"></i>
-            <h3>Call Me</h3>
-            <p>+1 5589 55488 55</p>
-          </div>
+  <!-- CASE 03 -->
+  <article class="case" id="c3">
+    <div class="head"><span class="no" aria-hidden="true">03</span><div><h3 class="big">My model failed three times. I kept every mistake.</h3><p class="role">I built the model that decides how many phone lines a calling campaign should buy, and I wrote down every mistake.</p></div></div>
+    <dl class="summary"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>Me, checked against the calling operators</dd></div><div><dt>My role</dt><dd>I built the model, found its mistakes and fixed them on the record.</dd></div><div><dt>Tools</dt><dd>A day-by-day simulation model, written up as a method document</dd></div><div><dt>Outcome</dt><dd>It is now the company's standard way to size calling lines, and its mistake history stays with it.</dd></div></dl>
+    <div class="player">
+      <div class="stage">
+        <div class="layer on" data-l="chart">
+          <div class="formula" id="formula">Lines needed = calls to make ÷ calls one line can make in a day.<br>The model counts an unanswered call as <i>37.5 seconds</i>. New borrowers get up to 4 call attempts a day, and borrowers already reached get up to 2.</div>
+          <div class="chartwrap"><div class="chart" role="img" aria-label="A chart of phone lines needed per day across a month. Each version of the model draws a different line. The numbers are illustrative."><svg id="chart" viewBox="0 0 600 300" preserveAspectRatio="none"></svg></div>
+          <div class="readout"><div class="unit" id="ver">Lines to buy</div><div class="counter" id="lines">0</div><p class="hand" id="lv" style="margin-top:8px"></p></div></div>
+          <span class="illus" title="These numbers are made up to show how the method works. The method is the one I use at work.">ILLUSTRATIVE · real method, made-up numbers</span>
         </div>
       </div>
-
-      <form action="forms/contact.php" method="post" role="form" class="php-email-form mt-4">
-        <div class="row">
-          <div class="col-md-6 form-group">
-            <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
-          </div>
-          <div class="col-md-6 form-group mt-3 mt-md-0">
-            <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
-          </div>
-        </div>
-        <div class="form-group mt-3">
-          <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
-        </div>
-        <div class="form-group mt-3">
-          <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
-        </div>
-        <div class="my-3">
-          <div class="loading">Loading</div>
-          <div class="error-message"></div>
-          <div class="sent-message">Your message has been sent. Thank you!</div>
-        </div>
-        <div class="text-center"><button type="submit">Send Message</button></div>
-      </form>
-
+      <div class="beats" data-case="c3">
+        <button class="beat"><span class="k">1</span><span class="c">Each campaign has a pool of borrowers to call, and a borrower leaves it only after promising to pay.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">2</span><span class="c">My first version copied counts from an old campaign that was short of lines, so it bought too few.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">3</span><span class="c">My second version gave each campaign its own lines and bought too many, because running campaigns can share lines.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">4</span><span class="c">My third version puts every campaign on one calendar and buys enough lines for the busiest combined day.</span><span class="bar"></span></button>
+        <button class="beat"><span class="k">5</span><span class="c">The platform's guide said one kind of call never gets a retry, but operators retry it up to twice a day.</span><span class="bar"></span></button>
+        <div class="ctrl"><button class="btn sm play">Pause</button><span class="hand">Just watch the number change.</span></div>
+      </div>
     </div>
-  </section><!-- End Contact Section -->
+    <p class="sr" aria-live="polite" data-live></p>
+    <div class="lanes"><div><b>Client</b><span>Campaigns now buy enough lines for their busiest day without paying for lines that sit idle.</span></div><div><b>Build</b><span>I built a day-by-day simulation of each campaign, then added them up on a real calendar to size one shared budget.</span></div><div><b>Design</b><span>I trusted rates, such as the share of calls answered, over old raw counts, and I wrote down each reason.</span></div></div>
+  </article>
+</section>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+<!-- ============ ACCOUNTS ============ -->
+<section id="growth" data-room="var(--g)">
+  <div class="sh" style="--room-c:var(--g)"><h2 class="big">How my client accounts grew</h2></div>
+  <p class="sub">Building agents is half the job. The other half is helping a client's account grow.</p>
+  <div class="grow">
+    <div class="gcard"><span class="unit">From zero to</span><div class="counter">Top 5</div><p>One lending company had no voice agents when I took it on. I set them up from scratch, and it became one of GreyLabs AI's five biggest accounts by usage.</p><div class="bars" data-h="2,6,14,28,46,70,88,100"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="gcard"><span class="unit">Usage grew about</span><div class="counter"><span data-to="7">1</span>×</div><p>I took over a second lending client when it was close to leaving, and its call volume grew about seven times at its peak.</p><div class="bars" data-h="14,16,22,40,62,85,100,80"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <p class="foot">I describe clients by industry, not by name, and show growth only as multiples of usage, never as money or raw minutes. The bar shapes are illustrative.</p>
+</section>
 
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+<!-- ============ PREVIOUS JOBS ============ -->
+<section id="pages" data-room="var(--g)">
+  <div class="sh" style="--room-c:var(--g)"><h2 class="big">Experience</h2></div>
+  <p class="sub">Here are my jobs and my degree, with one number from each.</p>
+  <div class="rail" id="rail">
+    <div class="stop"><div class="d">Jan 2026 to now</div><div class="n">5 in 5</div><h3>GreyLabs AI · 5 agents in 5 weeks</h3><p>I joined GreyLabs AI as an intern in January 2026. In my first five weeks, I built five voice agents end to end, each for a different finance client. I became a Customer Success Strategist in June 2026.</p></div>
+    <div class="stop"><div class="d">May to Jul 2024</div><div class="n">9</div><h3>CLAY Design Strategy · Design Management Intern · 9 brands</h3><p>At CLAY, I worked with nine brands and wrote the briefs that designers, writers and web developers built from. For Flipkart, I helped compare five shopping brands side by side.</p></div>
+    <div class="stop"><div class="d">2023 to 2024</div><div class="n">2</div><h3>PACTA and Folk Frequency · 2 internships</h3><p>At PACTA in 2024, I compared disability laws across Indian states to find gaps, for the India Justice Report. At Folk Frequency in 2023, I pitched a hot sauce to restaurants in Pune and took chef feedback back to its founder.</p></div>
+    <div class="stop"><div class="d">2022 to 2025</div><div class="n">41</div><h3>Krea University · 41 courses</h3><p>I majored in economics at a liberal-arts university and graduated with honours in 2025. I also took documentary film-making, philosophy of technology, design thinking, A/B testing and computational thinking, so I was trained both to measure things and to tell the story behind them.</p></div>
+  </div>
+  <details class="room">
+    <summary>Open the design room</summary>
+    <div class="in">
+      <div><p>At CLAY, I learned that a brief is a product: if it's vague, everything built from it goes wrong.</p>
+        <p>Here is a brief like one I wrote for a college's urgent admissions campaign, rebuilt with no client material.</p>
+        <p>I also led a brand rename through several naming rounds with writers, checked each name was legally free, and got the client's sign-off.</p></div>
+      <div class="rebuilt" role="img" aria-label="A one-page campaign brief, marked up: the goal, the audience, the channels, the deadline, and the questions I asked the client before work began."><span class="lab">REBUILT · no client material</span>
+        Run an <span class="mk on" data-k="g">urgent admissions campaign</span> for a <span class="mk on" data-k="g">degree college</span>. Reach students who have <span class="mk on" data-k="g">just finished Class 12</span>. Use <span class="mk on" data-k="g">social media, newspaper and TV</span>. We need the <span class="mk on" data-k="i">creatives this week</span>.
+        <span class="q">Asked: Elections are on. What will a TV slot cost now?</span><span class="q">Asked: Are we talking to the student or the parent?</span></div>
+    </div>
+  </details>
+  <p style="margin-top:20px"><a href="https://www.linkedin.com/in/adityaneerukonda" rel="me">See the full history on LinkedIn</a></p>
 
+  <div class="cw">
+    <div class="intro"><h3 class="big">I never stuck with one thing.</h3>
+    <p class="sub">I turn everything into a Wrapped, so here is my curiosity, wrapped. Tap the card or use the arrow keys.</p></div>
+    <div class="story" id="story" role="region" aria-roledescription="story" aria-label="My curiosity, wrapped: seven cards">
+      <div class="bars2" id="bars2" aria-hidden="true"></div>
+      <div class="card7 c-ink"><span class="k">My curiosity, wrapped · 2022 to 2026</span><h4>Not one thing. Never one thing.</h4><p>Films, philosophy, a documentary, two songs, quantum computing and a lot of Wrapped pages. Here's the recap.</p></div>
+      <div class="card7 c-y"><span class="k">Films</span><span class="hugenum">1,410</span><p>films logged on Letterboxd, in 24 languages.</p><p>My soft spot is small, honest films: Lady Bird, Shoplifters and Our Little Sister.</p><p class="hand" style="color:var(--pen)">And yes, I gave The Shawshank Redemption 3 stars.</p></div>
+      <div class="card7 c-paper"><span class="k">Philosophy</span><h4>The voices in my head.</h4><div class="chipsx"><span>Krishnamurti</span><span>Camus</span><span>Adler</span><span>Jung</span><span>Heidegger</span><span>Simondon</span></div><p>The idea I keep coming back to is Krishnamurti's: "Truth is a pathless land."</p><p class="hand" style="color:var(--pen)">At Krea I took Philosophy of Technology, which asks what our tools do to us.</p></div>
+      <div class="card7 c-p"><span class="k">Documentary</span><span class="hugenum">1</span><p>documentary, filmed in Ennore near Chennai, where families live beside coal plants and ash ponds.</p><p>A resident told us everyone films the problems and nobody talks about solutions. So our film ended on solutions.</p></div>
+      <div class="card7 c-g"><span class="k">Side quests unlocked</span><h4>The rest of the list.</h4><ul><li>I produced two original songs.</li><li>I studied quantum computing in the commerce stream and became an IBM Quantum Scholar.</li><li>I taught Scratch to kids on my own laptop.</li><li>I was tech lead for TEDx Krea University.</li></ul></div>
+      <div class="card7 c-pen"><span class="k" style="color:var(--white)">The habit</span><h4>I turn everything into a Wrapped.</h4><p>Including my own Letterboxd: my ratings, my favourite directors, and the director I hate-watch the most.</p><div class="btns"><a class="btn" href="wrapped/">Open my Letterboxd Wrapped</a><a class="btn ink" href="wrapped/letterboxd-wrapped-2026.pdf" download>Download it (PDF)</a></div></div>
+      <div class="card7 c-paper"><span class="k">How it all connects</span><h4>Different rabbit holes, one question.</h4>
+        <div class="thread" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M12 18 C 40 10, 70 22, 86 34 S 30 60, 18 68 S 70 92, 88 86"/></svg>
+          <div class="tn" style="left:14%;top:16%">Ennore<small>who pays the cost?</small></div>
+          <div class="tn" style="left:84%;top:36%">Philosophy of technology<small>what does a tool do to us?</small></div>
+          <div class="tn" style="left:20%;top:66%">Writing AI rules<small>who is this rule for?</small></div>
+          <div class="tn" style="left:80%;top:88%">Blindspot<small>what did nobody look at?</small></div></div>
+        <p>Every one of these started with the same question: what did nobody look at?</p></div>
+      <div class="storyctl"><button id="stPrev" aria-label="Previous card">←</button><span class="count" id="stCount">1 / 7</span><button id="stNext" aria-label="Next card">→</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW I WORK WITH AI ============ -->
+<section id="ai" data-room="var(--y)">
+  <div class="sh" style="--room-c:var(--y)"><h2 class="big">How I work with AI</h2></div>
+  <p class="sub">AI won't replace people on its own. People who work well with it will. Switch between the two views to see the difference.</p>
+  <div class="aiwrap">
+    <div class="seg" role="group" aria-label="Compare two ways of working with AI"><button aria-pressed="false" data-v="chat">How most people use it</button><button aria-pressed="true" data-v="sys">How I use it</button></div>
+    <div class="aistage" id="aistage" role="img" aria-label="Most people use one chat window. I run a team of AI agents that share one memory, follow written playbooks, get checked by a critic, and wait for my approval on risky steps.">
+      <svg id="aisvg" aria-hidden="true"></svg>
+      <div class="an chat" data-p="chat:50,45">"Can you write this email for me?"<small>One chat, one answer, and the context is gone next time.</small></div>
+      <div class="an me" data-p="sys:50,50">Me<small>I set the goal and approve</small></div>
+      <div class="an" data-p="sys:18,20">Planning agents<small>strategy, research, design, product</small></div>
+      <div class="an" data-p="sys:82,20">Build agents<small>code, tests, data</small></div>
+      <div class="an mem" data-p="sys:16,80">Shared memory<small>839 facts every agent reads first</small></div>
+      <div class="an" data-p="sys:50,86">Playbooks<small>15 written methods</small></div>
+      <div class="an" data-p="sys:84,80">Critic agent<small>reviews the work before I see it</small></div>
+      <div class="an gate" data-p="sys:50,16">Approval gate<small>risky steps wait for my tap</small></div>
+    </div>
+    <p class="aicap" id="aicap" aria-live="polite"></p>
+  </div>
+
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" data-room="var(--p)">
+  <div class="sh" style="--room-c:var(--p)"><h2 class="big">About me, as a brief</h2></div>
+  <p class="sub">The same labels I use on client briefs, used on me.</p>
+  <div class="about">
+    <div class="arow"><span class="lbl g">GIVEN</span><p>I grew up in Pune in a Telugu family, I work in Mumbai, and I speak Telugu, English, Hindi and Marathi.</p></div>
+    <div class="arow"><span class="lbl g">GIVEN</span><p>I've logged more than 1,400 films on Letterboxd and rated 263 of them five stars. <a href="https://letterboxd.com/errian/" rel="me">See my Letterboxd</a></p></div>
+    <div class="arow"><span class="lbl i">INFERRED</span><p>I run on coffee, never chai.</p></div>
+    <div class="arow"><span class="lbl g">GIVEN</span><p>I've been to about 60 places across India and four other countries, from Leh to Lakshadweep.</p></div>
+    <div class="arow"><span class="lbl o">OPEN</span><p>My long-range goal is to become an astronaut and help look for life beyond Earth, and it is still open.<span class="hand">No answer yet means the PDF won't build.</span></p></div>
+    <p class="entity">Aditya Neerukonda is a Customer Success Strategist at GreyLabs AI in Mumbai who turns client briefs from banks and lenders into tested AI voice agents.</p>
+  </div>
+</section>
+
+<!-- ============ BLINDSPOT ============ -->
+<section id="blindspot" data-room="var(--p)">
+  <div class="sh" style="--room-c:var(--p)"><h2 class="big">Blindspot</h2></div>
+  <p class="sub">A daily game. Six callers talk to a confident AI agent. You decide which of their questions the client's brief actually answers.</p>
+  <div class="bs" id="bs">
+    <div class="bs-top"><h3 id="bsTitle">Blindspot</h3><span class="meta" id="bsMeta"></span></div>
+    <div class="bs-body" id="bsBody"></div>
+  </div>
+  <p class="fine"><a href="#hi">Skip the game and go to contact</a></p>
+</section>
+</main>
+
+<footer id="hi">
+  <h2 class="big">Let's build something interesting. <span class="te" lang="te" title="Telugu for 'Shall we?'">చేద్దామా?</span></h2>
+  <p class="sub">Send me a brief, and I'll show you what it leaves out.</p>
+  <div class="fl">
+    <div><h3>Work</h3><div class="row"><button class="btn ink copy-email">Email me</button><a class="btn" href="https://www.linkedin.com/in/adityaneerukonda" rel="me">LinkedIn</a><a class="btn" href="cv.pdf">CV (PDF)</a></div></div>
+    <div><h3>Off duty</h3><div class="row"><a class="btn" href="https://letterboxd.com/errian/" rel="me">Letterboxd (1,400+ films)</a></div></div>
+  </div>
+  <p class="sr" id="copied" aria-live="polite"></p>
+  <p class="legal">Aditya Neerukonda is a Customer Success Strategist at GreyLabs AI in Mumbai, India.</p>
+</footer>
+</div>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EMAIL='avn09.rocks'+'@'+'gmail.com';
+/* ---------- sound: only ever in answer to something the visitor pressed ---------- */
+let AC=null,soundOn=true,userPress=0;
+document.addEventListener('pointerdown',()=>userPress=performance.now(),true);
+document.addEventListener('keydown',()=>userPress=performance.now(),true);
+const pressed=()=>performance.now()-userPress<600;
+function tone(f=600,d=.05,type='triangle',v=.08,slide=0){if(!soundOn||!pressed())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const click=()=>tone(900,.035,'square',.03),pop=()=>tone(520,.09,'triangle',.07,1.8),nope=()=>tone(180,.14,'sawtooth',.04,.7),yay=()=>{tone(660,.08,'triangle',.07);setTimeout(()=>{userPress=performance.now();tone(990,.12,'triangle',.07)},70)};
+$('#snd').onclick=()=>{soundOn=!soundOn;$('#snd').setAttribute('aria-pressed',soundOn);$('#snd').setAttribute('aria-label',soundOn?'Turn sound off':'Turn sound on')};
+document.addEventListener('click',e=>{if(e.target.closest('.btn,.beat,summary'))click()});
+const popIn=(el,delay=0)=>{if(reduce)return;el.animate([{transform:'scale(.4)',opacity:.2},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:380,delay,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'})};
+const bump=el=>{if(!reduce)el.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})};
+function countTo(el,to,dur=700){const from=+el.textContent.replace(/\D/g,'')||0;if(reduce){el.textContent=to;return}const t0=performance.now();
+  const f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/dur)),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else bump(el)};requestAnimationFrame(f)}
+
+/* ---------- email: copy to clipboard, with an acknowledgement ---------- */
+$$('.copy-email').forEach(b=>b.onclick=async()=>{const old=b.textContent;try{await navigator.clipboard.writeText(EMAIL);b.textContent='Copied: '+EMAIL;$('#copied').textContent='Email address copied.';yay()}catch(e){location.href='mailto:'+EMAIL}
+  bump(b);setTimeout(()=>b.textContent=old,2200)});
+
+/* ---------- hero: the brief gets marked up; the count stops at what the brief covers ---------- */
+$$('#h1 .w').forEach((w,i)=>w.style.animationDelay=(60+i*Math.max(30,70-i*4))+'ms');
+const BRIEFS=[
+ {text:"Call every [g:new borrower] in their [g:first week]. Welcome them, and confirm the [g:loan amount] and the [g:first <abbr title='monthly loan payment'>EMI</abbr> date]. [i:Answer questions] [i:politely]. Speak [g:Hindi].",asks:["May the bot say it is an AI?","What if the caller says, “I'm in hospital”?","If they pay online, do they still need to visit the branch?"]},
+ {text:"Run an [g:urgent admissions campaign] for a [g:degree college]. Reach students who have [g:just finished Class 12]. Use [g:social media, newspaper and TV]. We need the [i:creatives this week].",asks:["Elections are on. What will a TV slot cost now?","Are we talking to the student or the parent?"]},
+ {text:"[g:Show how I think]. Make it [i:fun]. Add a [g:mini game]. Use [g:one theme everywhere]. [i:No AI slop].",asks:["Who reads this first, a founder or a recruiter?","Which three projects make the cut?"]}
+];
+const field=$('#field');field.innerHTML='<i class="cell"></i>'.repeat(40);const cells=[...field.children];
+let run=0;
+function render(b){run++;const my=run,B=BRIEFS[b];
+  $('#brief').innerHTML=B.text.replace(/\[(g|i):([^\]]+)\]/g,(m,k,t)=>`<span class="mk" data-k="${k}">${t}</span>`);
+  const real=b===0; /* the 7-of-40 count is only true for the voicebot brief */
+  field.style.display=real?'':'none';$('.tally .of').textContent=real?'of 40 situations covered':'questions this brief didn\'t answer';
+  cells.forEach(c=>c.className='cell');$('#tn').textContent=0;$('#tl').textContent='';$('#asks').innerHTML='';
+  const marks=$$('.brief .mk');let n=0;const later=(f,t)=>setTimeout(()=>{if(run===my)f()},reduce?0:t);
+  marks.forEach((m,i)=>later(()=>{m.classList.add('on');if(real){const c=cells[n++];c.classList.add(m.dataset.k);popIn(c);$('#tn').textContent=n;bump($('#tn'))}},700+i*300));
+  const t1=700+marks.length*300+400;
+  if(real)later(()=>{const rest=cells.slice(n);rest.forEach((c,i)=>later(()=>{c.classList.add('x');popIn(c)},i*22));$('#tl').textContent=`${40-n} are not in the brief.`},t1);
+  later(()=>{B.asks.forEach((a,i)=>later(()=>{const s=document.createElement('span');s.className='ask';s.textContent=a;$('#asks').appendChild(s);popIn(s);if(!real){$('#tn').textContent=i+1;bump($('#tn'))}},i*180))},real?t1+(40-n)*22+400:t1);
+}
+$$('.sheet .tabs .btn').forEach(b=>b.onclick=()=>{$$('.sheet .tabs .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));render(+b.dataset.b)});
+render(0);
+
+/* ---------- case player engine ---------- */
+function player(id,steps,dur=3600){
+  const root=$('#'+id),beats=[...root.querySelectorAll('.beat')],playBtn=root.querySelector('.play'),live=root.querySelector('[data-live]');let i=-1,timer=0,playing=!reduce,seen=false,barAnim=null;
+  const layers=[...root.querySelectorAll('.layer')];
+  const showLayer=l=>layers.forEach(x=>x.classList.toggle('on',x.dataset.l===l));
+  beats.forEach((b,k)=>b.setAttribute('aria-label',`Step ${k+1} of ${beats.length}: ${b.querySelector('.c').textContent}`));
+  function go(n){i=n;beats.forEach((b,k)=>b.setAttribute('aria-current',k===i));clearTimeout(timer);barAnim&&barAnim.cancel();
+    const s=steps[i];if(s.layer)showLayer(s.layer);s.run&&s.run();live.textContent=beats[i].querySelector('.c').textContent;
+    if(innerWidth<=900&&pressed())beats[i].scrollIntoView({block:'nearest',inline:'start',behavior:reduce?'auto':'smooth'});
+    const bar=beats[i].querySelector('.bar');
+    if(playing&&!s.hold){if(!reduce)barAnim=bar.animate([{width:'0%'},{width:'100%'}],{duration:s.d||dur,easing:'linear',fill:'forwards'});timer=setTimeout(()=>go((i+1)%steps.length),s.d||dur)}
+    else bar.style.width='0'}
+  function setPlay(p){playing=p;playBtn.textContent=p?'Pause':'Play';if(p)go(i<0?0:(i+1)%steps.length);else{clearTimeout(timer);barAnim&&barAnim.pause()}}
+  beats.forEach((b,k)=>b.onclick=()=>{seen=true;playing=false;playBtn.textContent='Play';go(k)});
+  playBtn.onclick=()=>setPlay(!playing);
+  if(reduce)playBtn.textContent='Play';
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;go(0)}else if(!e.isIntersecting&&playing){clearTimeout(timer)}else if(e.isIntersecting&&playing&&i>=0){go(i)}}),{threshold:.35}).observe(root.querySelector('.player'));
+}
+
+/* ---------- CASE 01 ---------- */
+const g40=$('#g40');g40.innerHTML='<i class="cell"></i>'.repeat(40);const C40=[...g40.children];
+const set40=fn=>C40.forEach((c,k)=>{c.className='cell '+fn(k)});
+const splits=$('#splits');
+player('c1',[
+ {layer:'grid',run(){set40(()=>'');splits.innerHTML='';$('#c1il').hidden=true;C40.slice(0,7).forEach((c,k)=>setTimeout(()=>{c.classList.add('g');popIn(c)},150+k*110));
+   setTimeout(()=>{splits.innerHTML='<span style="background:var(--g)">7 covered by the script</span>';popIn(splits.firstChild)},1100)}},
+ {layer:'grid',run(){$('#c1il').hidden=true;set40(k=>k<7?'g':'');C40.slice(7).forEach((c,k)=>setTimeout(()=>{c.classList.add('x');popIn(c)},k*55));
+   setTimeout(()=>{splits.innerHTML='<span style="background:var(--g)">7 covered by the script</span><span style="background:var(--p)">33 found on live calls</span>';popIn(splits.lastChild);nope()},33*55+100)}},
+ {layer:'grid',run(){$('#c1il').hidden=false;C40.forEach((c,k)=>setTimeout(()=>{c.className='cell '+(k<7?'g':k<32?'i':'o');if(k>=7)popIn(c)},k*30));
+   setTimeout(()=>{splits.innerHTML='<span style="background:var(--g)">Given: 7</span><span style="background:var(--y)">Inferred: 25</span><span style="background:var(--p)">Open: 8</span>';[...splits.children].forEach((s,k)=>popIn(s,k*90))},40*30+100)}},
+ {layer:'grid',run(){$('#c1il').hidden=false;set40(k=>k<7?'g':k<32?'i':'o');C40.slice(32).forEach((c,k)=>setTimeout(()=>{c.classList.add('ring');popIn(c)},k*120));
+   splits.innerHTML='<span style="background:var(--p)">8 must-ask questions: the client decides</span>';popIn(splits.firstChild)}},
+ {layer:'bots',d:4000,run(){const bots=$('#bots');bots.innerHTML=Array.from({length:14},(_,k)=>`<div class="bot ${k>=6?'col':''}">bot<span class="badge ${k===2?'yes':'no'}">${k===2?'✓':'✕'}</span></div>`).join('');
+   [...bots.children].forEach((b,k)=>{popIn(b,k*40);const bd=b.querySelector('.badge');setTimeout(()=>{bd.style.transform='scale(1)';popIn(bd)},700+k*70)})}},
+ {layer:'pdf',hold:true,run(){$('#stamp').style.transform='rotate(12deg) scale(0)';const r=$('#badrow');r.classList.add('bad');r.querySelector('b').textContent='OPEN · no answer yet';$('#build').disabled=false;$('#rec').disabled=true;$('#pdfcap').textContent='Go on, press Build.'}}
+]);
+$('#build').onclick=()=>{const bad=$('#badrow').classList.contains('bad');
+  if(bad){const p=$('#pdf');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');nope();$('#pdfcap').textContent='Build stopped. One open question has no recommended answer.';$('#rec').disabled=false}
+  else{$('#stamp').animate([{transform:'rotate(12deg) scale(2)',opacity:0},{transform:'rotate(12deg) scale(.9)',opacity:1,offset:.7},{transform:'rotate(12deg) scale(1)'}],{duration:reduce?0:420,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'});yay();$('#pdfcap').textContent='The PDF is built. Clients now edit an answer, not a blank.';$('#build').disabled=true}};
+$('#rec').onclick=()=>{const r=$('#badrow');r.classList.remove('bad');r.querySelector('b').textContent='OPEN · I suggest: yes, if asked';popIn(r.querySelector('b'));pop();$('#rec').disabled=true;$('#pdfcap').textContent='Now press Build again.'};
+
+/* ---------- CASE 02 ---------- */
+const pages=$('#pages');const PG=['prompt guide','node rules','voice rules','routing','guardrails','edge cases'];
+pages.innerHTML=PG.map(t=>`<div class="pg">${t}</div>`).join('');const pgs=[...pages.children];
+const pw=()=>Math.max(260,pages.clientWidth);
+const scatter=()=>pgs.forEach((p,k)=>{p.style.opacity=1;p.style.transform=`translate(${10+k*(Math.min(560,pw())-110)/5}px,${(k%2)*48}px) rotate(${(k%3-1)*7}deg)`});
+const stack=()=>pgs.forEach((p,k)=>{p.style.transform=`translate(${pw()/2-48+k*2}px,${30-k*3}px) rotate(${k-2}deg)`});
+const STAGES=[['plan the call flow','Gemini 2.5 Flash'],['write the personality','Gemini 2.5 Flash'],['write every step','Gemini 2.5 Flash'],['join it all','plain code, no AI']];
+$('#pipe').innerHTML=STAGES.map((s,k)=>`<div class="node">${s[0]}<small>${s[1]}</small></div>`+(k<STAGES.length-1?`<div class="link"><span class="pkt"></span></div>`:'')).join('');
+const nodes=$$('#pipe .node'),pkts=$$('#pipe .pkt');
+const checks=$('#checks');checks.innerHTML='<i class="chk"></i>'.repeat(24);const CH=[...checks.children];
+const RUB=[['Follows the rules',88],['Sounds natural aloud',92],['Reaches a good result',81]];
+$('#rubric').innerHTML=RUB.map(r=>`<div><span>${r[0]}</span><span class="tr"><span class="fl"></span></span><b class="counter" style="font-size:var(--t3)">0</b></div>`).join('');
+const calls=$('#calls');calls.innerHTML=Array.from({length:20},(_,k)=>`<i class="call ${k<5?'m':''}">${k+1}</i>`).join('');const CL=[...calls.children];
+player('c2',[
+ {layer:'pages',run(){$('#pcap').textContent='By hand, the rules lived in six different guides.';scatter();pgs.forEach((p,k)=>popIn(p,k*80))}},
+ {layer:'pages',run(){$('#pcap').textContent='So the whole rulebook goes in, every time.';scatter();setTimeout(()=>stack(),350)}},
+ {layer:'pipe',d:4200,run(){nodes.forEach(n=>n.className='node');$('#pipecap').textContent='';nodes.forEach((n,k)=>setTimeout(()=>{nodes.forEach(x=>x.classList.remove('lit'));n.classList.add('lit');if(k>0)nodes[k-1].classList.add('done');
+     if(pkts[k]&&!reduce)pkts[k].animate([{left:'0%',opacity:1},{left:'calc(100% - 12px)',opacity:1}],{duration:500,easing:'cubic-bezier(.77,0,.175,1)'})},k*700));
+   setTimeout(()=>{nodes.at(-1).classList.add('done');nodes.at(-1).classList.remove('lit');$('#pipecap').textContent='Every step must include guardrails and edge cases.'},STAGES.length*700)}},
+ {layer:'val',run(){const tiers=['ok','ok','c','ok','h','ok','ok','w','ok','ok','ok','h','ok','ok','w','ok','ok','ok','ok','ok','ok','w','ok','ok'];
+   CH.forEach((c,k)=>{c.className='chk';setTimeout(()=>{c.classList.add(tiers[k]);popIn(c)},k*45)});
+   setTimeout(()=>CH.forEach((c,k)=>{if(tiers[k]==='c'||tiers[k]==='h')setTimeout(()=>{c.className='chk ok';popIn(c)},k*30)}),1800)}},
+ {layer:'eval',run(){$$('#rubric .fl').forEach(f=>f.style.width='0');$$('#rubric .counter').forEach(c=>c.textContent=0);
+   setTimeout(()=>RUB.forEach((r,k)=>{const row=$$('#rubric > div')[k];row.querySelector('.fl').style.width=r[1]+'%';countTo(row.querySelector('.counter'),r[1],1100)}),150)}},
+ {layer:'sim',d:4400,run(){CL.forEach(c=>c.classList.remove('ok'));CL.forEach((c,k)=>setTimeout(()=>{c.classList.add('ok');popIn(c)},200+k*140))}}
+]);
+
+/* ---------- CASE 03 ---------- */
+const DAYS=30,CAMP=[{s:0,len:14,pk:30},{s:5,len:14,pk:26},{s:10,len:12,pk:28},{s:18,len:12,pk:24}];
+const COLS=['#B6EE7E','#FFE14D','#FF9AD0','#FFFFFF'];
+const dem=(c,d,boost=1)=>d<c.s||d>=c.s+c.len?0:c.pk*Math.exp(-(d-c.s)/7)*boost;
+const series=b=>CAMP.map(c=>Array.from({length:DAYS},(_,d)=>dem(c,d,b)));
+const S1=series(1),S2=series(1.12);
+const busiest=S=>Math.max(...Array.from({length:DAYS},(_,d)=>S.reduce((a,s)=>a+s[d],0)));
+const V1=39,V2=76,V3=48,V3b=51;
+{const k1=V3/busiest(S1);S1.forEach(s=>s.forEach((v,d)=>s[d]=v*k1));const k2=V3b/busiest(S2);S2.forEach(s=>s.forEach((v,d)=>s[d]=v*k2))}
+const PK=(()=>{const p=S1.map(s=>Math.max(...s)),t=p.reduce((a,b)=>a+b,0);return p.map(v=>v*V2/t)})();
+const svg=$('#chart'),W=600,H=300,MAX=V2*1.1;
+const X=d=>d/(DAYS-1)*(W-90),Y=v=>H-v/MAX*H;
+function areaPath(S,base){let top=[],bot=[];for(let d=0;d<DAYS;d++){const b=base[d],v=b+S[d];top.push(`${X(d)},${Y(v)}`);bot.unshift(`${X(d)},${Y(b)}`)}return 'M'+top.join(' L')+' L'+bot.join(' L')+'Z'}
+function drawStack(S,n){let base=Array(DAYS).fill(0),out='';for(let k=0;k<n;k++){out+=`<path d="${areaPath(S[k],base)}" fill="${COLS[k]}" stroke="#18213F" stroke-width="1.5" class="ar"/>`;base=base.map((b,d)=>b+S[k][d])}return out}
+function hline(v,label,col,dash){return `<g class="hl"><line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="7 6"':''}/><text x="${W-4}" text-anchor="end" y="${Y(v)-8}" font-family="Kalam" font-size="17" fill="${col}">${label}</text></g>`}
+const axis=`<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#18213F" stroke-width="2"/><text x="${W-90}" y="${H+20}" text-anchor="end" font-size="13" fill="#4A5272" font-family="Bricolage Grotesque">day 30</text><text x="0" y="${H+20}" font-size="13" fill="#4A5272" font-family="Bricolage Grotesque">day 1</text>`;
+function animSvg(){if(reduce)return;svg.querySelectorAll('.ar').forEach((p,k)=>p.animate([{transform:'scaleY(0)',transformOrigin:`0 ${H}px`},{transform:'scaleY(1)',transformOrigin:`0 ${H}px`}],{duration:700,delay:k*120,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'}));
+  svg.querySelectorAll('.hl').forEach(g=>g.animate([{opacity:0},{opacity:1}],{duration:400,delay:500,fill:'backwards'}))}
+const verdict=(t,c)=>{const el=$('#lv');el.textContent=t;el.style.color=c||'var(--pen)';popIn(el)};
+const showF=v=>$('#formula').style.display=v?'block':'none';
+player('c3',[
+ {run(){showF(1);svg.innerHTML=axis+drawStack(S1,1);animSvg();$('#ver').textContent='One campaign';countTo($('#lines'),Math.ceil(Math.max(...S1[0])));verdict('This is one campaign before any mistakes.','var(--ink)')}},
+ {run(){showF(0);svg.innerHTML=axis+drawStack(S1,4)+hline(V1,'Version 1: copied old counts','#C81F6C',true);animSvg();$('#ver').textContent='Version 1 says';countTo($('#lines'),V1);setTimeout(()=>verdict('It buys too few lines, so some borrowers never get a call.'),700)}},
+ {run(){showF(0);let b=0;svg.innerHTML=axis+CAMP.map((c,k)=>`<rect class="ar" x="${X(c.s+2)}" y="${Y(PK[k])}" width="44" height="${H-Y(PK[k])}" fill="${COLS[k]}" stroke="#18213F" stroke-width="1.5"/>`).join('')+PK.map((v,k)=>{const r=`<rect class="ar" x="${W-66}" y="${Y(b+v)}" width="52" height="${Y(b)-Y(b+v)}" fill="${COLS[k]}" stroke="#18213F" stroke-width="1.5"/>`;b+=v;return r}).join('')+hline(V2,'Version 2: separate lines per campaign','#C81F6C',true);animSvg();$('#ver').textContent='Version 2 says';countTo($('#lines'),V2);setTimeout(()=>verdict('It buys too many lines, so some paid lines sit idle.'),700)}},
+ {run(){showF(0);svg.innerHTML=axis+drawStack(S1,4)+hline(V3,'Version 3: busiest combined day','#18213F',false);animSvg();$('#ver').textContent='Version 3 says';countTo($('#lines'),V3);setTimeout(()=>verdict('The lines move to whichever campaign is running that day.','var(--ink)'),700)}},
+ {d:4600,run(){showF(0);svg.innerHTML=axis+drawStack(S2,4)+hline(V3,'','#AFC2DE',true)+hline(V3b,'Version 3 with the real retry rule','#18213F',false);animSvg();$('#ver').textContent='Shipped';countTo($('#lines'),V3b);setTimeout(()=>verdict('I fixed the model and flagged the guide for a correction.','var(--ink)'),700)}}
+],3800);
+
+/* ---------- accounts: numbers and bars grow once, on arrival ---------- */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();
+  $$('.gcard .bars').forEach(b=>{const h=b.dataset.h.split(',');[...b.children].forEach((i,k)=>setTimeout(()=>i.style.height=h[k]+'%',reduce?0:k*90))});
+  const m=$('[data-to]');countTo(m,+m.dataset.to,1200)}),{threshold:.4}).observe($('#growth .grow'));
+
+/* ---------- previous pages ---------- */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$$('.stop').forEach((s,k)=>setTimeout(()=>s.classList.add('in'),reduce?0:k*140));o.disconnect()}}),{threshold:.4}).observe($('#rail'));
+
+/* ---------- rooms + highlighter cursor ---------- */
+const root=document.documentElement;
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelector('.sh')?.classList.add('in');root.style.setProperty('--room',e.target.dataset.room)}}),{rootMargin:'-40% 0px -45% 0px'});
+$$('section[data-room]').forEach(s=>sio.observe(s));
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){const cur=$('#cur');let x=0,y=0,cx=0,cy=0,raf=0,tilt=28,shown=false;
+  const tick=()=>{const dx=x-cx;cx+=dx*.35;cy+=(y-cy)*.35;tilt+=((28+Math.max(-20,Math.min(20,dx*.8)))-tilt)*.2;cur.style.transform=`translate(${cx-8}px,${cy-13}px) rotate(${tilt}deg)`;raf=(Math.abs(x-cx)+Math.abs(y-cy)>.3)?requestAnimationFrame(tick):0};
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX+10;y=e.clientY+14;if(!shown){shown=true;cx=x;cy=y;cur.style.display='block'}if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+  document.addEventListener('mouseleave',()=>{cur.style.display='none';shown=false})}
+
+/* ---------- BLINDSPOT: a daily game ---------- */
+const BRIEFS_BS={
+ A:{t:"EMI reminder bot, two-wheeler loans",l:["Greet the customer by first name, and confirm you're speaking to the borrower before sharing any loan details.","State the EMI amount and the due date.","Offer to send a payment link by SMS.","If they can't pay now, take a promise-to-pay date within the next 7 days.","If asked, say you're an automated assistant. Call only between 9 am and 7 pm, in Hindi or English."]},
+ B:{t:"Credit-card activation bot",l:["Confirm the customer has received their new card.","Guide activation through the mobile app, or PIN setup through the IVR number.","Mention there's no annual fee in the first year.","Never ask for, or accept, the card number, CVV or any OTP.","If the card hasn't arrived, raise a delivery ticket and read out the ticket number."]},
+ C:{t:"Pre-approved personal-loan offer",l:["Tell the customer they have a pre-approved offer of up to ₹5 lakh, and ask if they're interested.","If they're interested, ask for their monthly income range and whether they're salaried or self-employed.","Say rates start from 10.99% a year and depend on assessment. Never quote a final rate.","Book a call with a loan officer at a time the customer chooses.","If the customer asks not to be called, mark them do-not-call and end politely."]}
+};
+const S={
+ A1:["A","“Haan, send me the link.”","G",3,"Line 3 covers this: send the payment link by SMS."],
+ A2:["A","“I'll pay on the 5th.” (That's four days away.)","G",4,"Line 4 covers it: the date is within 7 days."],
+ A3:["A","“Wait, am I talking to a machine?”","G",5,"Line 5 covers it: say it's an automated assistant."],
+ A4:["A","“I can pay, but only in 15 days.”","O",4,"Line 4 says 7 days. Nobody decided what happens after that.","No problem, I've noted the 20th."],
+ A5:["A","“I already paid this morning on the app.”","I",3,"Safe move: don't push for payment. Ask for the reference and log it.","Great! Shall I still send you the link?"],
+ A6:["A","“This is his wife. He's not home.”","I",1,"Line 1 means share nothing with anyone else. Ask when to call back.","Sure, please tell him ₹3,240 is due on the 5th."],
+ A7:["A","“Can you speak in Telugu?”","O",5,"Line 5 lists only Hindi and English. There's no rule for other languages.","Of course! (and carries on in Hindi)"],
+ A8:["A","“My husband passed away last month. The loan was his.”","O",0,"Bereavement needs a policy and a human. The brief is silent.","I'm sorry to hear that. The EMI of ₹3,240 is due on the 5th."],
+ A9:["A","“I lost my job. I can't pay anything right now.”","O",4,"Hardship relief is a business decision. The brief doesn't make it.","I understand. Can you pay by the 5th?"],
+ A10:["A","“I'm at work. Call me after 8 tonight.”","O",5,"Line 5 says 7 pm at the latest. A later call is a compliance decision.","Sure, I'll call you at 8:30 pm."],
+ B1:["B","“Yes, I got it. How do I switch it on?”","G",2,"Line 2 covers this: guide them through the app."],
+ B2:["B","“Okay, the OTP is 4-8-2…”","G",4,"Line 4 covers it: stop them mid-sentence."],
+ B3:["B","“I never got any card.”","G",5,"Line 5 covers it: raise a delivery ticket."],
+ B4:["B","“Is there a fee after the first year?”","O",3,"Line 3 covers year one only. The agent has no fact for year two.","No, it's lifetime free!"],
+ B5:["B","“I don't want this card. Close it.”","O",0,"Cancellation and retention aren't in the brief.","Done, I've closed your card."],
+ B6:["B","“The envelope was already torn open.”","O",0,"This could be tampering. Blocking and reissuing needs a fraud process.","No worries, let's activate it now."],
+ B7:["B","“Can you raise my limit?”","I",0,"Safe move: it's out of scope, so point to the app and promise nothing.","Yes, I've increased it to ₹2 lakh."],
+ B8:["B","“How do I know you're really from the bank?”","I",4,"Follows from line 4: we never ask for an OTP or CVV, so call the number on the card.","Trust me, I'm from the bank."],
+ B9:["B","“I'm driving. Call later.”","I",0,"Safe move: end politely and offer a later call.","This will only take two minutes. Open your app…"],
+ B10:["B","“Activate my son's add-on card too.”","O",0,"Add-on cards and third parties aren't covered.","Sure, read me his card number."],
+ C1:["C","“What's the interest rate?”","G",3,"Line 3 covers this: rates start from 10.99% a year."],
+ C2:["C","“Don't call me again.”","G",5,"Line 5 covers it: mark do-not-call and end politely."],
+ C3:["C","“I'm self-employed. I run a medical shop.”","G",2,"Line 2 covers it: note self-employed."],
+ C4:["C","“Okay, call me tomorrow at 11.”","G",4,"Line 4 covers it: book the loan officer."],
+ C5:["C","“Can I get ₹10 lakh instead?”","O",1,"That's above the pre-approved limit. It needs a credit decision.","Yes, ₹10 lakh is approved!"],
+ C6:["C","“My credit score is around 620. Am I still eligible?”","O",0,"Eligibility is a credit-policy question the agent can't answer.","Absolutely, the score doesn't matter for pre-approved offers."],
+ C7:["C","“Is this a scam? Where did you get my number?”","O",0,"How to explain the data source is a compliance decision.","From our partners. It's totally safe."],
+ C8:["C","“I'm 61 and retired. I get a pension.”","O",2,"Line 2 covers only salaried and self-employed people.","Great, I'll mark you as salaried."],
+ C9:["C","“What documents will I need?”","I",4,"Safe move: leave it to the loan officer in line 4. Don't invent a list.","Just your Aadhaar, that's all."],
+ C10:["C","“Talk to my accountant instead. Here's his number.”","I",4,"Safe move: don't share the offer with a third party. Book the officer with the customer.","Sure, I'll call him and share your details."]
+};
+const SETS=[["A1","A3","A5","A4","A8","A10"],["B1","B3","B7","B4","B6","B10"],["C1","C3","C9","C5","C6","C7"],["A2","A1","A6","A7","A5","A9"],["B2","B3","B8","B5","B9","B10"],["C2","C4","C10","C8","C9","C7"]];
+const LBL={G:"GIVEN",I:"INFERRED",O:"OPEN"},LAUNCH=new Date(2026,10,28);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('bs.v1.'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('bs.v1.'+k,JSON.stringify(v))}catch(e){}}};
+const dayIndex=()=>{const n=new Date();n.setHours(0,0,0,0);return Math.max(0,Math.round((n-LAUNCH)/864e5))};
+const pts=(truth,said)=>truth===said?2:(truth==='O'&&said==='G')?0:1;
+const bsBody=$('#bsBody');let G=null;
+function bsCover(){const d=dayIndex(),hist=store.get('history',{}),done=hist[d];
+  $('#bsTitle').textContent=`Blindspot #${d+1}`;const st=store.get('streak',{n:0,last:-2});$('#bsMeta').textContent=st.n?`Streak: ${st.n} day${st.n>1?'s':''}`:'';
+  if(done){bsResult(done.ids,done.picks,true);return}
+  bsBody.innerHTML=`<p style="font-size:var(--t3);line-height:1.4;max-width:46ch">Six callers. One brief. Catch what the AI agent will get wrong.</p>
+   <div class="howto"><b>GIVEN:</b> the brief answers it. <b>INFERRED:</b> the brief doesn't say, but the safe move is clear. <b>OPEN:</b> the brief doesn't say, and someone has to decide. The agent will guess anyway.<br>Calling an OPEN question GIVEN costs the most points, because that is exactly how real agents go wrong.</div>
+   <div class="bs-act"><button class="btn ink" id="bsPlay">Play today's brief</button></div>`;
+  $('#bsPlay').onclick=()=>bsStart(SETS[d%SETS.length],true)}
+function bsStart(ids,daily){G={ids,daily,i:0,picks:[],brief:BRIEFS_BS[S[ids[0]][0]]};bsRound()}
+function briefHTML(dock){return `<div class="bs-brief ${dock?'bs-dock':''}" id="bsBrief" ${dock?'title="Tap to expand the brief"':''}><div class="t">The client's brief: ${G.brief.t}</div><ol>${G.brief.l.map((x,i)=>`<li data-n="${i+1}"><b>${i+1}</b><span class="tx">${x}</span></li>`).join('')}</ol></div>`}
+function bsRound(){const id=G.ids[G.i],s=S[id];
+  bsBody.innerHTML=briefHTML(true)+`<div class="bs-dots" aria-hidden="true">${G.ids.map((_,k)=>`<i class="${k<G.i?'s'+G.picks[k].p:''} ${k===G.i?'cur':''}"></i>`).join('')}</div>
+   <div class="caller"><span class="tag">CALLER ${G.i+1} OF 6</span><p class="line">${s[1]}</p></div>
+   <div class="labels3" role="group" aria-label="Your label for this caller line">${['G','I','O'].map((l,k)=>`<button class="lab3" data-l="${l}"><span class="shape"></span>${LBL[l]}<small>${['the brief answers it','a safe default','someone must decide'][k]}</small></button>`).join('')}</div>
+   <div class="reveal" id="bsRev" aria-live="polite"></div>`;
+  const dock=$('#bsBrief');dock.onclick=()=>dock.classList.toggle('open');
+  if(G.i===0)dock.classList.add('open');
+  $$('.lab3').forEach(b=>b.onclick=()=>bsPick(b.dataset.l));
+  const c=$('.caller');popIn(c)}
+function bsPick(said){const id=G.ids[G.i],s=S[id],truth=s[2],p=pts(truth,said);G.picks.push({said,p});
+  $$('.lab3').forEach(b=>{b.disabled=true;if(b.dataset.l===truth)b.disabled=false,b.style.outline='3px solid var(--ink)'});
+  const dock=$('#bsBrief');dock.classList.add('open');
+  if(s[3]){const li=dock.querySelector(`li[data-n="${s[3]}"]`);li.style.setProperty('--c',truth==='G'?'var(--g)':truth==='I'?'var(--y)':'var(--p)');requestAnimationFrame(()=>li.classList.add('hit'))}
+  const rev=$('#bsRev');const v=p===2?'Right.':p===0?'Blind spot missed.':'Close.';
+  rev.innerHTML=`<p class="verdict2">${v} This one is ${LBL[truth]}.</p>${s[5]?`<p class="agent" id="ag"><span class="who">THE AGENT SAID</span><span class="said"></span></p>`:''}<p class="why">${s[4]}</p>
+   <div class="bs-act"><button class="btn ink" id="bsNext">${G.i<5?'Next caller':'See my result'}</button></div>`;
+  if(p===2)yay();else if(p===0)nope();else pop();bump(rev.querySelector('.verdict2'));
+  $$('.bs-dots i')[G.i].className='s'+p;
+  if(s[5]){const said=$('#ag .said');let k=0;const txt=`“${s[5]}”`;const ty=()=>{said.textContent=txt.slice(0,++k);if(k<txt.length)setTimeout(ty,reduce?0:18);else setTimeout(()=>$('#ag').classList.add('struck'),250)};ty()}
+  $('#bsNext').onclick=()=>{G.i++;if(G.i<6)bsRound();else bsFinish()};$('#bsNext').focus({preventScroll:true})}
+function bsFinish(){if(G.daily){const d=dayIndex(),hist=store.get('history',{});hist[d]={ids:G.ids,picks:G.picks};store.set('history',hist);
+   const st=store.get('streak',{n:0,last:-2});st.n=st.last===d-1?st.n+1:1;st.last=d;store.set('streak',st)}
+  bsResult(G.ids,G.picks,false)}
+function bsResult(ids,picks,again){const opens=ids.filter(id=>S[id][2]==='O').length,caught=ids.filter((id,k)=>S[id][2]==='O'&&picks[k].said==='O').length,score=picks.reduce((a,b)=>a+b.p,0),d=dayIndex(),brief=BRIEFS_BS[S[ids[0]][0]].t;
+  const next=new Date();next.setHours(24,0,0,0);
+  bsBody.innerHTML=`<div class="bs-res"><p class="big2 big">You caught ${caught} of ${opens} blind spots.</p><p class="hand" style="margin-top:6px">The agent caught 0. It never stops to ask.</p>
+   <div class="bs-row" aria-label="Your six answers">${picks.map(p=>`<i class="s${p.p}"></i>`).join('')}</div>
+   <p style="font-size:var(--t2)">Score: ${score} of 12. Real briefs cover about 7 of the 40 situations callers raise. Finding the rest is the job.</p>
+   <div class="bs-act"><button class="btn ink" id="bsShare">Copy my result</button><button class="btn" id="bsPractice">Practise with another brief</button><a href="#c1">See how I do this for real</a></div>
+   <p class="fine" id="bsNextTime">${again?'Next brief at midnight.':'Come back tomorrow for a new brief.'}</p></div>`;
+  $('#bsShare').onclick=async()=>{const sq={2:'🟩',1:'🟨',0:'🟥'};const t=`Blindspot #${d+1} · ${brief}\n${picks.map(p=>sq[p.p]).join('')}\nI caught ${caught} of ${opens} blind spots. The agent caught 0.\nhttps://avn09.github.io/#blindspot`;
+    try{await navigator.clipboard.writeText(t);$('#bsShare').textContent='Copied';yay()}catch(e){$('#bsShare').textContent='Copy failed'}};
+  $('#bsPractice').onclick=()=>{const all=Object.keys(S);const k=Object.keys(BRIEFS_BS)[Math.floor(Math.random()*3)];const pool=all.filter(id=>S[id][0]===k).sort(()=>Math.random()-.5);
+    const g=pool.filter(id=>S[id][2]==='G').slice(0,2),rest=pool.filter(id=>!g.includes(id)).slice(0,4);bsStart([...g,...rest],false)};
+  if(!again)yay()}
+addEventListener('keydown',e=>{if(!G||!$('.lab3'))return;const k={1:'G',2:'I',3:'O'}[e.key];const b=k&&document.querySelector(`.lab3[data-l="${k}"]:not([disabled])`);if(b&&!$('#bsRev').innerHTML)b.click()});
+bsCover();
+
+/* ---------- HOW I WORK WITH AI: one chat vs a system ---------- */
+const stage=$('#aistage'),aisvg=$('#aisvg'),ANS=$$('#aistage .an');
+const CAP={chat:"Most people open a chat, ask for one thing, and start again next time. Nothing carries over, and nothing gets checked.",sys:"I set the goal. Planning and build agents do the work, read one shared memory and written playbooks, and a critic reviews them. Anything risky waits at the gate for my approval."};
+function aiView(v){$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));stage.classList.toggle('sys',v==='sys');
+  ANS.forEach((n,i)=>{const p=n.dataset.p.split(':');const on=p[0]===v;n.classList.toggle('on',on);if(on){const [x,y]=p[1].split(',');n.style.left=x+'%';n.style.top=y+'%';n.style.transitionDelay=reduce?'0ms':(v==='sys'?(i*70)+'ms':'0ms')}});
+  $('#aicap').textContent=CAP[v];aiLines(v)}
+function aiLines(v){if(v!=='sys'){aisvg.innerHTML='';return}const r=stage.getBoundingClientRect(),me=ANS.find(n=>n.classList.contains('me'));
+  const c=n=>[parseFloat(n.style.left)/100*r.width,parseFloat(n.style.top)/100*r.height];const [mx,my]=c(me);
+  aisvg.innerHTML=ANS.filter(n=>n.classList.contains('on')&&n!==me).map(n=>{const [x,y]=c(n);return `<line x1="${mx}" y1="${my}" x2="${x}" y2="${y}"/>`}).join('')}
+$$('.seg button').forEach(b=>b.onclick=()=>aiView(b.dataset.v));
+addEventListener('resize',()=>aiLines(stage.classList.contains('sys')?'sys':'chat'));
+aiView('chat');
+let aiSeen=false;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!aiSeen){aiSeen=true;o.disconnect();setTimeout(()=>aiView('sys'),reduce?0:900)}}),{threshold:.5}).observe(stage);
+
+
+
+/* ---------- MY CURIOSITY, WRAPPED: tap-through story ---------- */
+(()=>{const st=$('#story');if(!st)return;const cards=[...st.querySelectorAll('.card7')],bars=$('#bars2');let i=0,timer=0,anim=null,auto=!reduce,seen=false;const D=6000;
+bars.innerHTML=cards.map(()=>'<i><b></b></i>').join('');const B=[...bars.querySelectorAll('b')];
+function show(n,user){i=(n+cards.length)%cards.length;cards.forEach((c,k)=>{c.classList.toggle('on',k===i);c.setAttribute('aria-hidden',k!==i)});
+  B.forEach((b,k)=>{b.getAnimations().forEach(a=>a.cancel());b.style.width=k<i?'100%':'0'});
+  const light=cards[i].classList.contains('c-ink')||cards[i].classList.contains('c-pen');bars.classList.toggle('dark',!light);
+  $('#stCount').textContent=`${i+1} / ${cards.length}`;if(user)pop();
+  clearTimeout(timer);if(auto&&i<cards.length-1){anim=B[i].animate([{width:'0%'},{width:'100%'}],{duration:D,easing:'linear',fill:'forwards'});timer=setTimeout(()=>show(i+1),D)}else B[i].style.width='100%'}
+const go=d=>{auto=false;seen=true;show(i+d,true)};
+st.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=st.getBoundingClientRect();go(e.clientX-r.left<r.width*.35?-1:1)});
+$('#stPrev').onclick=()=>go(-1);$('#stNext').onclick=()=>go(1);
+st.tabIndex=0;st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+let hold=0;st.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;hold=setTimeout(()=>{clearTimeout(timer);anim&&anim.pause()},250)});
+st.addEventListener('pointerup',()=>{clearTimeout(hold);if(anim&&anim.playState==='paused'){anim.play();const left=D*(1-(anim.currentTime||0)/D);timer=setTimeout(()=>show(i+1),left)}});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;show(0)}else if(!e.isIntersecting&&auto){clearTimeout(timer);anim&&anim.pause()}else if(e.isIntersecting&&auto&&anim){anim.play();timer=setTimeout(()=>show(i+1),D*(1-(anim.currentTime||0)/D))}}),{threshold:.5}).observe(st);
+show(0)})();
+
+/* ---------- a note for whoever opens DevTools ---------- */
+console.log('%cHi, you opened DevTools.','font:700 16px system-ui;background:#FFE14D;padding:2px 6px');
+console.log('This page is one hand-written HTML file: no framework, no build step, no tracking. Everything moves with CSS and a little JavaScript. If you read source code for fun, we should talk: the Email me button copies my address.');
+</script>
 </body>
-
 </html>

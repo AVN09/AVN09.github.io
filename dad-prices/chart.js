@@ -52,12 +52,12 @@ function label() {
 }
 chart.subscribeCrosshairMove(e => { hover = e.time ? K.find(k => k.time === e.time) : null; label(); });
 new ResizeObserver(() => requestAnimationFrame(label)).observe(document.body);
-const url = `https://fapi.binance.com/fapi/v1/klines?symbol=${encodeURIComponent(sym)}&interval=${encodeURIComponent(iv)}&limit=`;
+const url = `https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(sym)}&interval=${encodeURIComponent(iv)}&limit=`;
 async function load(n) { const r = await fetch(url + n); if (!r.ok) throw r.status; return (await r.json()).map(row); }
 let dirty = false, last = 0;
 function merge(b) { const e = K[K.length - 1]; if (e && b.time === e.time) K[K.length - 1] = b; else if (!e || b.time > e.time) K.push(b); dirty = true; last = Date.now(); }
 function live() {
-  const ws = new WebSocket(`wss://fstream.binance.com/market/ws/${sym.toLowerCase()}@kline_${iv}`);
+  const ws = new WebSocket(`wss://data-stream.binance.vision/ws/${sym.toLowerCase()}@kline_${iv}`);
   ws.onmessage = m => { const k = JSON.parse(m.data).k; if (k) merge(row([k.t, k.o, k.h, k.l, k.c, k.v, 0, 0, 0, k.V])); };
   ws.onclose = () => setTimeout(live, 3000);
 }
